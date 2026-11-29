@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>빛카소 BITCASO — 상처 이후, 마음과 진로를 다시 그리는 1:1 상담</title>
+<meta name="description" content="빛카소(BITCASO)의 1:1 마음·진로 상담. Zoom 화상 또는 전화 60분 39,000원. 상담 후 3일 안에 1페이지 마음·진로 설계 노트를 보내 드립니다. 36쪽 무료 에세이 『상처 이후, 마음과 진로를 다시 그리는 법』도 함께 읽어 보세요.">
+<meta name="theme-color" content="#FCF8F0">
+<link rel="canonical" href="https://chae2times.github.io/trial-app/bitcaso/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="빛카소 BITCASO">
+<meta property="og:title" content="빛카소 BITCASO — 상처 이후, 마음과 진로를 다시 그리는 1:1 상담">
+<meta property="og:description" content="Zoom 화상 또는 전화 · 60분 39,000원 · 상담 후 3일 안에 1페이지 마음·진로 설계 노트. 36쪽 무료 에세이도 함께.">
+<meta property="og:url" content="https://chae2times.github.io/trial-app/bitcaso/">
+<meta property="og:image" content="https://chae2times.github.io/trial-app/bitcaso/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="빛카소 BITCASO — 상처 이후, 마음과 진로를 다시 그리는 1:1 상담">
+<meta name="twitter:description" content="Zoom 화상 또는 전화 · 60분 39,000원 · 1페이지 마음·진로 설계 노트. 36쪽 무료 에세이도 함께.">
+<meta name="twitter:image" content="https://chae2times.github.io/trial-app/bitcaso/cover.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FCF8F0'/%3E%3Cpath d='M32 13l3.6 11.2L47 28l-11.4 3.8L32 43l-3.6-11.2L17 28l11.4-3.8z' fill='%238A5E3B'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600&display=swap">
+<style>
+  :root{
+    --bg:#FCF8F0;
+    --bg-2:#F6EDE0;
+    --bg-3:#F1E4D3;
+    --card:#FFFCF6;
+    --ink:#382A20;
+    --ink-2:#5C4938;
+    --muted:#8B7663;
+    --line:rgba(120,88,58,.16);
+    --line-2:rgba(120,88,58,.09);
+    --brown:#8A5E3B;
+    --brown-deep:#4A3524;
+    --gold:#C9A97F;
+    --radius:20px;
+    --max:760px;
+    --serif:"Noto Serif KR","Nanum Myeongjo",serif;
+    --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    font-family:var(--sans);
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+    font-size:16px;
+    letter-spacing:-.005em;
+  }
+  img{max-width:100%;height:auto;display:block}
+  a{color:inherit}
+  p{margin:0 0 1em}
+  p:last-child{margin-bottom:0}
+  ::selection{background:#EFDFC8;color:var(--ink)}
+  :focus-visible{outline:2px solid var(--brown);outline-offset:3px;border-radius:6px}
+
+  /* ---------- 공통 레이아웃 ---------- */
+  .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 22px}
+  section{padding:clamp(52px,10vw,92px) 0;position:relative;scroll-margin-top:64px}
+  .eyebrow{
+    font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--brown);margin:0 0 14px;
+  }
+  .eyebrow .num{color:var(--gold);margin-right:8px;letter-spacing:.1em}
+  h2{
+    font-family:var(--serif);font-weight:400;
+    font-size:clamp(23px,5.4vw,30px);line-height:1.45;
+    letter-spacing:-.02em;margin:0 0 18px;color:var(--ink);
+  }
+  h3{font-size:16.5px;font-weight:700;letter-spacing:-.01em;margin:0 0 10px;color:var(--ink)}
+  .lead{font-size:16px;color:var(--ink-2);line-height:1.95;margin:0 0 26px}
+  .muted{color:var(--muted)}
+  .small{font-size:12.5px;line-height:1.8;color:var(--muted)}
+  .rule{height:1px;background:var(--line-2);border:0;margin:0}
+
+  /* ---------- 헤더 ---------- */
+  .top{
+    position:sticky;top:0;z-index:50;
+    background:rgba(252,248,240,.86);
+    -webkit-backdrop-filter:blur(14px) saturate(1.1);
+    backdrop-filter:blur(14px) saturate(1.1);
+    border-bottom:1px solid var(--line-2);
+  }
+  .top-in{max-width:var(--max);margin:0 auto;padding:10px 22px;display:flex;align-items:center;gap:16px}
+  .brand{display:flex;align-items:baseline;gap:8px;text-decoration:none;flex:0 0 auto}
+  .brand .ko{font-family:var(--serif);font-size:17px;font-weight:600;letter-spacing:.02em;color:var(--ink)}
+  .brand .en{font-size:9.5px;letter-spacing:.26em;color:var(--muted);font-weight:600}
+  .top-nav{margin-left:auto;display:flex;align-items:center;gap:2px}
+  .top-nav a{
+    font-size:12.5px;color:var(--ink-2);text-decoration:none;padding:7px 9px;border-radius:999px;
+    transition:background .18s ease,color .18s ease;
+  }
+  .top-nav a:hover{background:#F2E6D5;color:var(--brown-deep)}
+  .top-nav .hide-s{display:none}
+  .top-cta{
+    margin-left:6px;background:var(--brown-deep);color:#FCF6EA !important;
+    padding:8px 14px !important;font-weight:600;letter-spacing:.01em;
+  }
+  .top-cta:hover{background:#5C422C;color:#fff !important}
+
+  /* ---------- 히어로 ---------- */
+  .hero{
+    padding-top:clamp(46px,11vw,84px);padding-bottom:clamp(34px,8vw,64px);
+    background:
+      radial-gradient(120% 70% at 50% -18%, #FFFDF8 0%, rgba(255,253,248,0) 62%),
+      radial-gradient(80% 50% at 92% 8%, rgba(233,213,183,.55) 0%, rgba(233,213,183,0) 70%),
+      linear-gradient(180deg,#FDF9F2 0%, var(--bg) 68%);
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";position:absolute;left:50%;top:-40px;width:min(560px,92vw);height:320px;
+    transform:translateX(-50%);pointer-events:none;
+    background:radial-gradient(closest-side,rgba(201,169,127,.20),rgba(201,169,127,0));
+  }
+  .hero .wrap{position:relative;z-index:1}
+  .brandline{display:flex;align-items:center;gap:10px;margin:0 0 20px}
+  .brandline .dot{width:5px;height:5px;border-radius:50%;background:var(--gold)}
+  .brandline .t{font-size:11.5px;letter-spacing:.06em;font-weight:600;color:var(--brown)}
+  h1{
+    font-family:var(--serif);font-weight:400;
+    font-size:clamp(25px,6.4vw,42px);line-height:1.42;letter-spacing:-.03em;
+    margin:0 0 20px;color:var(--ink);text-wrap:balance;
+  }
+  h1 span{display:block}
+  h1 em{
+    font-style:normal;white-space:nowrap;padding:0 .06em;
+    background-image:linear-gradient(90deg,rgba(201,169,127,.34),rgba(201,169,127,.14));
+    background-repeat:no-repeat;background-size:100% .30em;background-position:0 86%;
+  }
+  .quote{
+    font-family:var(--serif);font-size:clamp(14.5px,3.6vw,17px);line-height:1.85;
+    color:var(--brown-deep);margin:0 0 22px;padding-left:16px;border-left:2px solid var(--gold);
+  }
+  .hero-sub{font-size:14.5px;color:var(--ink-2);line-height:1.9;margin:0 0 28px;max-width:34em}
+  .hero-sub b{font-weight:600;color:var(--ink)}
+  .cta-row{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:14px 22px;border-radius:14px;text-decoration:none;
+    font-size:14.5px;font-weight:600;letter-spacing:-.01em;
+    transition:transform .16s ease,box-shadow .18s ease,background .18s ease,border-color .18s ease;
+    min-height:50px;
+  }
+  .btn .ar{transition:transform .18s ease;font-weight:400}
+  .btn:hover .ar{transform:translateX(3px)}
+  .btn-primary{
+    background:var(--brown-deep);color:#FDF7EC;
+    box-shadow:0 8px 20px rgba(74,53,36,.20),inset 0 1px 0 rgba(255,255,255,.10);
+  }
+  .btn-primary:hover{background:#5A4129;box-shadow:0 12px 26px rgba(74,53,36,.26);transform:translateY(-1px)}
+  .btn-ghost{background:rgba(255,252,246,.72);color:var(--brown-deep);border:1px solid rgba(120,88,58,.26)}
+  .btn-ghost:hover{background:#fff;border-color:rgba(120,88,58,.44);transform:translateY(-1px)}
+  .btn:active{transform:translateY(0) scale(.99)}
+  .chips{list-style:none;display:flex;flex-wrap:wrap;gap:7px;margin:0;padding:0}
+  .chips li{
+    font-size:11.5px;color:var(--ink-2);letter-spacing:.01em;
+    background:rgba(255,252,246,.78);border:1px solid var(--line);
+    padding:5px 11px;border-radius:999px;line-height:1.5;
+  }
+
+  /* ---------- 숫자 스트립 ---------- */
+  .stats{border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2);background:rgba(255,252,246,.5)}
+  .stats .wrap{padding-top:26px;padding-bottom:26px}
+  .stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px 8px}
+  .stat{text-align:center;padding:2px 4px}
+  .stat .n{
+    font-family:var(--serif);font-size:clamp(22px,5.6vw,27px);line-height:1.2;color:var(--brown-deep);
+    display:block;margin-bottom:4px;letter-spacing:-.02em;
+  }
+  .stat .n small{font-size:.55em;font-weight:400;color:var(--brown);margin-left:2px;letter-spacing:0}
+  .stat .l{font-size:11.5px;color:var(--muted);line-height:1.5;letter-spacing:.01em}
+
+  /* ---------- 소개 ---------- */
+  #about{background:linear-gradient(180deg,var(--bg) 0%, #FBF4E9 55%, var(--bg) 100%)}
+  .about-body{font-size:15px;line-height:2;color:var(--ink-2);margin:0 0 20px}
+  .about-body strong{font-weight:600;color:var(--ink)}
+  .pull{
+    font-family:var(--serif);font-size:clamp(15px,3.9vw,17.5px);line-height:1.9;letter-spacing:-.015em;
+    color:var(--brown-deep);background:linear-gradient(180deg,#FFFDF8, #FBF0E0);
+    border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 22px 22px 24px;margin:30px 0 34px;position:relative;
+  }
+  .pull::before{
+    content:"“";position:absolute;left:14px;top:-2px;font-family:var(--serif);
+    font-size:40px;color:var(--gold);opacity:.65;line-height:1;
+  }
+  .pull span{display:block;padding-left:20px}
+  .creds{display:grid;gap:10px;margin-top:6px}
+  .cred{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;
+    display:flex;gap:14px;align-items:flex-start;
+  }
+  .cred .k{
+    flex:0 0 auto;font-size:10.5px;font-weight:600;letter-spacing:.14em;color:var(--brown);
+    padding-top:3px;min-width:52px;text-transform:uppercase;
+  }
+  .cred .v{font-size:14px;line-height:1.8;color:var(--ink-2);margin:0}
+  .cred .v b{color:var(--ink);font-weight:600}
+  .cred .v .sub{display:block;font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.7}
+  .cred-note{font-size:12px;color:var(--muted);margin-top:14px;line-height:1.8}
+
+  /* ---------- 에세이 ---------- */
+  #essay{background:var(--bg)}
+  .book{display:grid;gap:26px;align-items:start;margin-bottom:30px}
+  .book-cover{position:relative;max-width:230px;margin:0 auto}
+  .book-cover img{
+    width:100%;border-radius:6px 12px 12px 6px;
+    box-shadow:0 18px 34px rgba(74,53,36,.20), 0 2px 6px rgba(74,53,36,.10);
+  }
+  .book-cover::after{
+    content:"";position:absolute;inset:0 auto 0 0;width:9px;border-radius:6px 0 0 6px;
+    background:linear-gradient(90deg,rgba(74,53,36,.20),rgba(74,53,36,0));
+  }
+  .book-cover::before{
+    content:"";position:absolute;inset:0;border-radius:6px 12px 12px 6px;
+    box-shadow:inset 0 0 0 1px rgba(120,88,58,.16);pointer-events:none;
+  }
+  .badge{
+    position:absolute;right:-8px;top:-12px;
+    background:var(--brown-deep);color:#FCF6EA;font-size:10.5px;font-weight:600;letter-spacing:.06em;
+    padding:6px 11px;border-radius:999px;box-shadow:0 6px 14px rgba(74,53,36,.24);white-space:nowrap;
+  }
+  .book-title{font-family:var(--serif);font-size:clamp(19px,4.6vw,23px);line-height:1.6;margin:0 0 8px;letter-spacing:-.02em}
+  .book-meta{font-size:12px;color:var(--muted);letter-spacing:.02em;margin:0 0 16px}
+  .book-desc{font-size:14px;line-height:1.95;color:var(--ink-2);margin:0 0 20px}
+  .chapters{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+  .chapters li{border-bottom:1px solid var(--line)}
+  .chapters .row{display:flex;gap:14px;padding:14px 2px;align-items:baseline}
+  .chapters .no{
+    font-family:var(--serif);font-size:11px;letter-spacing:.08em;color:var(--gold);
+    flex:0 0 34px;font-weight:400;
+  }
+  .chapters .ct{font-size:14px;font-weight:600;color:var(--ink);margin:0 0 2px;letter-spacing:-.01em;line-height:1.6}
+  .chapters .cs{font-size:12.5px;color:var(--muted);line-height:1.7;margin:0}
+  .essay-cta{
+    margin-top:24px;padding:20px;border-radius:var(--radius);
+    background:linear-gradient(180deg,#FFFDF8,#F9EFDF);border:1px solid var(--line);
+    display:flex;flex-direction:column;gap:12px;
+  }
+  .essay-cta .btn{width:100%}
+  .essay-cta .note{font-size:12px;color:var(--muted);text-align:center;line-height:1.7;margin:0}
+
+  /* ---------- 상담 ---------- */
+  #counsel{background:linear-gradient(180deg,#FBF4E9 0%, var(--bg-2) 45%, var(--bg) 100%)}
+  .price{
+    background:var(--card);border:1px solid var(--line);border-radius:22px;
+    padding:24px 22px;margin:0 0 14px;
+    box-shadow:0 10px 26px rgba(120,88,58,.07);
+  }
+  .price-top{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+  .price .amount{font-family:var(--serif);font-size:clamp(30px,8vw,38px);letter-spacing:-.03em;line-height:1;color:var(--brown-deep)}
+  .price .amount span{font-size:.42em;font-weight:400;color:var(--ink-2);margin-left:4px;letter-spacing:0}
+  .price .spec{font-size:12.5px;color:var(--muted);text-align:right;line-height:1.7}
+  .price ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);padding-top:14px}
+  .price li{
+    font-size:13.5px;color:var(--ink-2);line-height:1.8;padding-left:16px;position:relative;margin-bottom:7px;
+  }
+  .price li:last-child{margin-bottom:0}
+  .price li::before{
+    content:"";position:absolute;left:2px;top:.72em;width:5px;height:5px;border-radius:50%;
+    background:var(--gold);
+  }
+  .price li b{font-weight:600;color:var(--ink)}
+  .format-chips{margin:0 0 26px}
+
+  .twocol{display:grid;gap:12px;margin:0 0 22px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+  .panel h3{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+  .panel h3 .mark{
+    width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+    font-size:11px;font-weight:700;flex:0 0 auto;
+  }
+  .panel.do h3 .mark{background:#E8EFE2;color:#4C6B3C}
+  .panel.dont h3 .mark{background:#F6E7DE;color:#9A5637}
+  .panel ul{list-style:none;margin:0;padding:0}
+  .panel li{
+    font-size:13.5px;line-height:1.8;color:var(--ink-2);padding-left:18px;position:relative;margin-bottom:8px;
+  }
+  .panel li:last-child{margin-bottom:0}
+  .panel.do li::before{
+    content:"";position:absolute;left:2px;top:.65em;width:8px;height:5px;
+    border-left:1.5px solid #6E8A57;border-bottom:1.5px solid #6E8A57;transform:rotate(-45deg);
+  }
+  .panel.dont li::before{
+    content:"×";position:absolute;left:1px;top:0;color:#B4765A;font-size:14px;line-height:1.75;
+  }
+  .panel .foot{font-size:12px;color:var(--muted);line-height:1.8;margin-top:12px;padding-top:12px;border-top:1px solid var(--line-2)}
+  .policy{list-style:none;margin:0 0 26px;padding:0}
+  .policy li{font-size:13px;color:var(--ink-2);line-height:1.85;padding-left:14px;position:relative}
+  .policy li::before{content:"–";position:absolute;left:0;color:var(--gold)}
+  .safe{
+    background:linear-gradient(180deg,#FFF8EC,#FBF0DF);border:1px solid rgba(176,120,70,.22);
+    border-radius:18px;padding:20px;margin-top:6px;
+  }
+  .safe h3{font-family:var(--sans);font-size:13.5px;letter-spacing:.01em;color:#8A5636;margin-bottom:8px}
+  .safe p{font-size:13px;line-height:1.9;color:#6F5540;margin:0 0 10px}
+  .safe p:last-child{margin:0}
+  .safe a{color:#8A5636;font-weight:600;text-underline-offset:3px}
+  .conf{font-size:12px;color:var(--muted);line-height:1.85;margin-top:16px;padding-left:14px;border-left:2px solid var(--line)}
+
+  /* ---------- 신청 ---------- */
+  #apply{background:var(--bg)}
+  .apply-list{display:grid;gap:10px;margin:0 0 18px}
+  .apply-card{
+    display:flex;align-items:center;gap:14px;text-decoration:none;
+    background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;
+    transition:transform .16s ease,box-shadow .18s ease,border-color .18s ease,background .18s ease;
+  }
+  .apply-card:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(120,88,58,.11);border-color:rgba(120,88,58,.32);background:#fff}
+  .apply-card:active{transform:translateY(0) scale(.995)}
+  .apply-card .ico{
+    flex:0 0 42px;width:42px;height:42px;border-radius:13px;display:flex;align-items:center;justify-content:center;
+    background:#F4E8D6;color:var(--brown);
+  }
+  .apply-card .ico svg{width:21px;height:21px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .apply-card .txt{flex:1;min-width:0}
+  .apply-card .nm{display:block;font-size:14.5px;font-weight:600;color:var(--ink);margin-bottom:2px;letter-spacing:-.01em}
+  .apply-card .sb{display:block;font-size:12px;color:var(--muted);line-height:1.55}
+  .apply-card .ar{color:#C6B29B;font-size:17px;flex:0 0 auto}
+  .apply-card.primary{background:linear-gradient(180deg,#FFFDF8,#F9EDDA);border-color:rgba(120,88,58,.28)}
+  .apply-card.primary .ico{background:var(--brown-deep);color:#F8EFE0}
+  .apply-note{
+    font-size:12.5px;color:var(--ink-2);line-height:1.85;background:rgba(255,252,246,.7);
+    border:1px dashed rgba(120,88,58,.24);border-radius:14px;padding:14px 16px;margin:0;
+  }
+
+  /* ---------- 푸터 ---------- */
+  footer{
+    border-top:1px solid var(--line-2);background:linear-gradient(180deg,var(--bg),#F8F0E3);
+    padding:36px 0 44px;
+  }
+  .foot-brand{font-family:var(--serif);font-size:17px;letter-spacing:.02em;margin:0 0 6px;color:var(--ink)}
+  .foot-brand .en{font-size:9.5px;letter-spacing:.24em;color:var(--muted);margin-left:8px;font-family:var(--sans);font-weight:600}
+  .foot-tag{font-size:12.5px;color:var(--muted);margin:0 0 18px}
+  .foot-links{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 18px;padding:0;list-style:none}
+  .foot-links a{font-size:12.5px;color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:1px}
+  .foot-links a:hover{color:var(--brown);border-bottom-color:var(--brown)}
+  .foot-fine{font-size:11px;color:#A08D79;line-height:1.9;margin:0}
+
+  /* ---------- 반응형 ---------- */
+  @media (min-width:560px){
+    .stat-grid{grid-template-columns:repeat(4,1fr)}
+    .top-nav .hide-s{display:inline-block}
+    .twocol{grid-template-columns:1fr 1fr}
+    .essay-cta{flex-direction:row;align-items:center;justify-content:space-between}
+    .essay-cta .btn{width:auto}
+    .essay-cta .note{text-align:left;flex:1}
+  }
+  @media (min-width:720px){
+    body{font-size:16.5px}
+    .book{grid-template-columns:230px 1fr;gap:34px}
+    .book-cover{max-width:none;margin:0}
+    .chapters .row{padding:15px 2px}
+    .apply-list{grid-template-columns:1fr 1fr}
+    .apply-card.primary{grid-column:1 / -1}
+    .creds{grid-template-columns:1fr 1fr}
+    .cred:first-child{grid-column:1 / -1}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .btn,.apply-card,.btn .ar{transition:none}
+    .btn:hover,.apply-card:hover{transform:none}
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"ProfessionalService",
+  "name":"빛카소 BITCASO",
+  "alternateName":"BITCASO",
+  "description":"상처 이후, 마음과 진로를 다시 그리는 1:1 마음·진로 상담. Zoom 화상 또는 전화 60분.",
+  "url":"https://chae2times.github.io/trial-app/bitcaso/",
+  "image":"https://chae2times.github.io/trial-app/bitcaso/cover.jpg",
+  "email":"lightcasso@gmail.com",
+  "areaServed":"KR",
+  "priceRange":"39000 KRW",
+  "founder":{"@type":"Person","name":"박채이","alternateName":"빛카소","jobTitle":"상담사"},
+  "sameAs":["https://www.threads.com/@lightcasso","https://www.youtube.com/@Complaint-Person","https://soomgo.com/profile/users/19541482"]
+}
+</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#top" aria-label="빛카소 BITCASO 홈으로">
+      <span class="ko">빛카소</span><span class="en">BITCASO</span>
+    </a>
+    <nav class="top-nav" aria-label="페이지 안내">
+      <a class="hide-s" href="#about">소개</a>
+      <a class="hide-s" href="#essay">에세이</a>
+      <a class="hide-s" href="#counsel">상담 안내</a>
+      <a class="top-cta" href="https://www.groble.im/products/JAJRkR" target="_blank" rel="noopener">상담 신청</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 히어로 -->
+  <section class="hero">
+    <div class="wrap">
+      <p class="brandline"><span class="dot" aria-hidden="true"></span><span class="t">빛카소 (BITCASO)</span></p>
+      <h1><span>상처 이후,</span><span>마음과 진로를 <em>다시 그리는</em></span><span>1:1 상담</span></h1>
+      <p class="quote">상처가 당신의 앞길을 대신 정하게 두지 마세요.</p>
+      <p class="hero-sub">
+        Zoom 화상 또는 전화로 <b>60분</b>, 한 번에 하나의 고민을 깊이 봅니다.
+        상담 후 <b>3일 안에</b> 1페이지 ‘마음·진로 설계 노트’를 보내 드립니다.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://www.groble.im/products/JAJRkR" target="_blank" rel="noopener">
+          상담 신청하기 <span class="ar" aria-hidden="true">→</span>
+        </a>
+        <a class="btn btn-ghost" href="ebook.pdf" target="_blank" rel="noopener">
+          무료 에세이 읽기 (36쪽)
+        </a>
+      </div>
+      <ul class="chips" aria-label="경력 요약">
+        <li>동신대 상담대학원 석사</li>
+        <li>직업상담사 2급</li>
+        <li>사회복지사 2급</li>
+        <li>복지현장 4곳</li>
+        <li>13번의 알바</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 숫자 -->
+  <div class="stats">
+    <div class="wrap">
+      <div class="stat-grid">
+        <div class="stat"><span class="n">4<small>곳</small></span><span class="l">복지현장 경력</span></div>
+        <div class="stat"><span class="n">1<small>년</small></span><span class="l">법원 연계 청소년 상담</span></div>
+        <div class="stat"><span class="n">13<small>곳</small></span><span class="l">알바로 배운 현장</span></div>
+        <div class="stat"><span class="n">60<small>분</small></span><span class="l">첫 상담</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 소개 -->
+  <section id="about">
+    <div class="wrap">
+      <p class="eyebrow"><span class="num">01</span>About</p>
+      <h2>상담사가 되려는 이유부터<br>솔직하게 적었습니다</h2>
+      <p class="about-body">
+        빛카소는 2026년 11월, 장롱에 넣어 두었던 첫 SNS 계정 <strong>@lightcasso</strong>를 다시 켜며 시작했습니다.
+        이십 대의 절반이 그 이름 아래에 있었습니다.
+      </p>
+      <p class="about-body">
+        열여덟 살, 학교폭력과 공황을 지나며 ‘제대로 되지 못한 상담’을 겪었습니다. 그래서 상담을 공부했습니다.
+        <strong>동신대학교 상담대학원에서 상담심리학 석사</strong>를 마치고, <strong>직업상담사 2급</strong>과 <strong>사회복지사 2급</strong>을 취득했습니다.
+      </p>
+      <p class="about-body">
+        노인복지관·양육시설·장애인연대·성폭력상담소 <strong>네 곳의 복지현장</strong>에서 일했고,
+        다미안상담센터에서 <strong>1년 동안 인턴</strong>으로 법원 처분을 받은 청소년을 주말마다 만났습니다.
+        그 전에는 파리바게트부터 옷가게까지 <strong>열세 곳의 알바</strong>를 지나왔습니다.
+      </p>
+      <p class="about-body">
+        지금도 새벽 네 시에 일어나 회계 시험을 준비하고, 저녁에는 샐러디 주방에 섭니다.
+        완벽하게 준비된 사람이 아니라, 지금도 자기 삶에서 실험하고 실패하는 사람으로서 상담합니다.
+      </p>
+
+      <div class="pull"><span>상처와 알바와 실패를 이력서로 바꾸는, 남이 대신 써 줄 수 없는 30일의 기록 — 그리고 그 기록을 들고 문을 두드릴 수 있는 첫 60분.</span></div>
+
+      <div class="creds">
+        <div class="cred">
+          <span class="k">학력</span>
+          <p class="v"><b>동신대학교 상담대학원</b> 상담심리학 석사<span class="sub">상담을 공부한 뒤에도 자기분석과 슈퍼비전으로 사례를 계속 점검합니다.</span></p>
+        </div>
+        <div class="cred">
+          <span class="k">자격</span>
+          <p class="v"><b>직업상담사 2급</b> · <b>사회복지사 2급</b><span class="sub">보유한 자격만 표기합니다.</span></p>
+        </div>
+        <div class="cred">
+          <span class="k">현장</span>
+          <p class="v"><b>복지현장 4곳</b> — 노인복지관 · 양육시설 · 장애인연대 · 성폭력상담소<span class="sub">사람이 무너질 때 먼저 필요한 것은 설명이 아니라 안전이라는 것을 배웠습니다.</span></p>
+        </div>
+        <div class="cred">
+          <span class="k">법원 연계</span>
+          <p class="v"><b>다미안상담센터 인턴 1년</b><span class="sub">법원 처분을 받은 청소년을 주말마다 만나 상담하고, 부모 상담을 함께했습니다.</span></p>
+        </div>
+        <div class="cred">
+          <span class="k">알바</span>
+          <p class="v"><b>13곳</b> — 파리바게트 · 던킨 · 빽다방 · 메가커피 · 개인카페 · 식육식당 · 이자카야 · 치킨집 · 하이볼집 · 메밀집 · 마트 · 편의점 · 옷가게 <span class="sub">지금은 샐러디 주방에 더해져 있습니다. 말 뒤에 있는 ‘현장의 공기’를 몸으로 배운 곳입니다.</span></p>
+        </div>
+      </div>
+      <p class="cred-note">
+        상담심리사·전문상담사·임상심리사·청소년상담사·정신건강전문요원 자격은 보유한 것으로 표시하지 않습니다.
+        그 자격이 필요한 심리치료·심리평가·직업소개 서비스는 제공하지 않기 때문입니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- 에세이 -->
+  <section id="essay">
+    <div class="wrap">
+      <p class="eyebrow"><span class="num">02</span>Essay · 36 pages</p>
+      <h2>무료 에세이<br>『상처 이후, 마음과 진로를 다시 그리는 법』</h2>
+
+      <div class="book">
+        <div class="book-cover">
+          <span class="badge">36쪽 · 무료</span>
+          <img src="cover.jpg" width="923" height="1310" alt="에세이 표지 — 빛카소, 상처 이후 마음과 진로를 다시 그리는 법, 박채이 (빛카소)">
+        </div>
+        <div>
+          <h3 class="book-title">상처 이후, 마음과 진로를 다시 그리는 법</h3>
+          <p class="book-meta">부제 · 상담사가 되려는 나의 이유　|　박채이 (빛카소)　|　2026년 11월　|　36쪽</p>
+          <p class="book-desc">
+            10년 전 계정을 다시 켠 밤에서 시작해, 학교폭력과 공황, 13번의 알바와 네 곳의 복지현장,
+            9,030,000원의 혼자만의 소송, 60점과 20점, 그리고 지금의 첫 60분까지 담았습니다.
+            화려한 기술 대신 하루 한 줄의 기록으로 쓴 책입니다.
+          </p>
+        </div>
+      </div>
+
+      <ol class="chapters" aria-label="에세이 목차">
+        <li><div class="row"><span class="no">CH 1</span><div><p class="ct">장롱 속 계정</p><p class="cs">@lightcasso에서 @goggamchae2까지, 10년을 함께한 이름을 다시 꺼내다</p></div></div></li>
+        <li><div class="row"><span class="no">CH 2</span><div><p class="ct">상담사가 되려는 이유</p><p class="cs">학교폭력, 공황, 그리고 ‘제대로 되지 못한 상담’</p></div></div></li>
+        <li><div class="row"><span class="no">CH 3</span><div><p class="ct">13번의 알바</p><p class="cs">몸으로 배운 현장의 공기 — 주방의 10분, 계산대의 화, 말 뒤의 하루</p></div></div></li>
+        <li><div class="row"><span class="no">CH 4</span><div><p class="ct">상담을 하려는 이유</p><p class="cs">복지 현장 네 곳, 법원 청소년 상담 1년 — 안전이 먼저라는 것</p></div></div></li>
+        <li><div class="row"><span class="no">CH 5</span><div><p class="ct">유료의 무게</p><p class="cs">소송과 불합격 앞에서도 다시 일어서는 법 — 60점과 20점</p></div></div></li>
+        <li><div class="row"><span class="no">CH 6</span><div><p class="ct">내담자가 나를 선택해야 하는 이유</p><p class="cs">지금도 치열하게 부딪히며 살아가는 사람</p></div></div></li>
+        <li><div class="row"><span class="no">CH 7</span><div><p class="ct">상처 이후, 마음과 진로를 다시 그리는 첫 60분</p><p class="cs">상담 안내 — 하는 것, 하지 않는 것, 신청하는 곳</p></div></div></li>
+      </ol>
+
+      <div class="essay-cta">
+        <a class="btn btn-primary" href="ebook.pdf" target="_blank" rel="noopener">
+          에세이 보기 · PDF 36쪽 <span class="ar" aria-hidden="true">→</span>
+        </a>
+        <p class="note">무료로 읽으실 수 있어요. 신청 단계에서는 민감한 사연을 받지 않습니다.</p>
+        <!-- 그로블에 무료 자료로 등록되면 아래 자리에 링크를 추가하세요:
+             <a class="btn btn-ghost" href="그로블 상품 URL" target="_blank" rel="noopener">그로블에서 받기</a> -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 상담 안내 -->
+  <section id="counsel">
+    <div class="wrap">
+      <p class="eyebrow"><span class="num">03</span>Counsel · 1:1</p>
+      <h2>첫 60분, 이렇게 진행합니다</h2>
+      <p class="lead">
+        그 고민은 마음일 수도, 관계일 수도, 진로일 수도 있습니다. 다만 한 번에 하나를 고릅니다.
+        감정을 덮거나 진로의 답을 대신 정하지 않고, 관계·일·일상에서 나에게 맞는 선택 기준을 함께 찾습니다.
+      </p>
+
+      <div class="price">
+        <div class="price-top">
+          <div class="amount">39,000<span>원</span></div>
+          <div class="spec">1회 60분 · Zoom 화상 또는 전화<br>만 19세 이상 성인</div>
+        </div>
+        <ul>
+          <li><b>예약금 10,000원</b>을 먼저 결제하시면 일정을 조율하고, 일정이 확정되면 <b>잔금 29,000원</b>을 안내해 드립니다. 전액을 한 번에 결제하셔도 됩니다.</li>
+          <li>결제가 확인되면 <b>24시간 안에 이메일</b>로 연락드려 시간을 맞춥니다.</li>
+          <li>상담 후 <b>3일 이내</b>에 1페이지 <b>‘마음·진로 설계 노트’</b>를 이메일로 보내 드립니다.</li>
+        </ul>
+      </div>
+      <ul class="chips format-chips" aria-label="진행 방식">
+        <li>Zoom 화상 상담</li><li>전화 상담</li><li>1회 60분</li><li>만 19세 이상</li><li>1페이지 설계 노트</li>
+      </ul>
+
+      <div class="twocol">
+        <div class="panel do">
+          <h3><span class="mark" aria-hidden="true">✓</span>하는 것</h3>
+          <ul>
+            <li>지금 가장 힘든 마음·관계·진로 고민 한 가지를 정리합니다</li>
+            <li>관계·일·학업에서 반복되는 반응과 환경을 알아차립니다</li>
+            <li>지나온 경험 속에서 실제로 써 온 강점과 중요한 직업가치를 찾습니다</li>
+            <li>나를 지키는 관계의 경계와 진로 선택 기준을 함께 만듭니다</li>
+            <li>앞으로 2주 동안 시도할 현실적인 행동을 정합니다</li>
+            <li>상담 후 1페이지 ‘마음·진로 설계 노트’를 보내 드립니다</li>
+          </ul>
+        </div>
+        <div class="panel dont">
+          <h3><span class="mark" aria-hidden="true">×</span>하지 않는 것</h3>
+          <ul>
+            <li>정신질환·트라우마의 의료적 진단이나 치료</li>
+            <li>심리검사·심리평가 또는 직업적성검사</li>
+            <li>과거 사건의 세부적인 재경험·트라우마 처리</li>
+            <li>직업 소개·취업 알선 또는 취업 결과 보장</li>
+            <li>법률·의료적 판단 및 소견서 발급</li>
+          </ul>
+          <p class="foot">비의료 1:1 대화·진로 설계 상담입니다. 무엇을 하지 않는지 분명히 말하는 것이 신뢰의 시작이라고 생각합니다.</p>
+        </div>
+      </div>
+
+      <ul class="policy">
+        <li>일정 변경은 상담 24시간 전까지 알려 주시면 다시 잡아 드립니다.</li>
+        <li>상담 시작 전에 취소하시면 전액 환불합니다.</li>
+        <li>상담이 시작된 뒤, 또는 예약 시간에 불참하신 경우에는 환불되지 않습니다.</li>
+        <li>운영자 사정이나 접속 문제로 진행하지 못하면 일정 변경 또는 전액 환불 중에서 선택하실 수 있습니다.</li>
+      </ul>
+
+      <div class="safe">
+        <h3>위기 상황이라면</h3>
+        <p>
+          이 상담과 메시지는 긴급 위기상담 창구가 아닙니다. 지금 자신이나 타인을 해칠 위험이 있거나
+          안전이 위협받는다면 신청을 기다리지 말고 <a href="tel:112">112</a> 또는 <a href="tel:119">119</a>에 연락하세요.
+        </p>
+        <p>
+          자살예방상담전화 <a href="tel:109">109</a>, 가까운 정신건강의학과나 지역 정신건강복지센터의 도움을 이용하실 수 있습니다.
+        </p>
+      </div>
+
+      <p class="conf">
+        나눈 이야기는 비밀보장을 원칙으로 합니다. 상담에서 다룬 내용은 상담 밖으로 나가지 않습니다.
+        신청 단계에서는 이메일과 필수 확인·동의만 받고, 힘들었던 경험의 세부 내용이나 진단명을 적는 칸은 두지 않습니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- 신청 -->
+  <section id="apply">
+    <div class="wrap">
+      <p class="eyebrow"><span class="num">04</span>Apply</p>
+      <h2>신청하는 곳</h2>
+      <p class="lead">세 곳 어디로 신청하셔도 같은 상담입니다. 편한 곳을 골라 주세요.</p>
+
+      <div class="apply-list">
+        <a class="apply-card primary" href="https://www.groble.im/products/JAJRkR" target="_blank" rel="noopener">
+          <span class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3.2l2.1 6.1 6.1 2.1-6.1 2.1L12 19.6l-2.1-6.1L3.8 11.4l6.1-2.1z"/></svg>
+          </span>
+          <span class="txt">
+            <span class="nm">그로블 · 대표 신청</span>
+            <span class="sb">결제와 일정 조율을 한 번에</span>
+          </span>
+          <span class="ar" aria-hidden="true">›</span>
+        </a>
+
+        <a class="apply-card" href="https://soomgo.com/profile/users/19541482" target="_blank" rel="noopener">
+          <span class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M20.5 12.3c0 4-3.8 7.2-8.5 7.2-1 0-2-.15-2.9-.42L4 21l1.3-3.7C4.1 16 3.5 14.2 3.5 12.3c0-4 3.8-7.2 8.5-7.2s8.5 3.2 8.5 7.2z"/></svg>
+          </span>
+          <span class="txt">
+            <span class="nm">숨고</span>
+            <span class="sb">프로필에서 상담 요청</span>
+          </span>
+          <span class="ar" aria-hidden="true">›</span>
+        </a>
+
+        <a class="apply-card" href="https://www.youtube.com/@Complaint-Person" target="_blank" rel="noopener">
+          <span class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.4 9.4v5.2l4.6-2.6z" fill="currentColor" stroke="none"/></svg>
+          </span>
+          <span class="txt">
+            <span class="nm">하소연 유튜브</span>
+            <span class="sb">상담 이야기와 기록을 영상으로</span>
+          </span>
+          <span class="ar" aria-hidden="true">›</span>
+        </a>
+
+        <a class="apply-card" href="https://www.threads.com/@lightcasso" target="_blank" rel="noopener">
+          <span class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 21c-4.4 0-7.5-3-7.5-9S7.6 3 12 3c3.9 0 6.4 2.3 7 5.6"/><path d="M8.7 12.4c0-1.7 1.4-2.9 3.3-2.9 2.1 0 3.4 1.2 3.4 3.1 0 2.1-1.4 3.6-3.3 3.6-1.6 0-2.7-1-2.7-2.4 0-1.3 1-2.2 2.5-2.2 2.4 0 4 1.6 4 3.9"/></svg>
+          </span>
+          <span class="txt">
+            <span class="nm">빛카소 스레드</span>
+            <span class="sb">@lightcasso · 매일의 기록</span>
+          </span>
+          <span class="ar" aria-hidden="true">›</span>
+        </a>
+
+        <a class="apply-card" href="mailto:lightcasso@gmail.com">
+          <span class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="M4 7.5l8 5.5 8-5.5"/></svg>
+          </span>
+          <span class="txt">
+            <span class="nm">문의 메일</span>
+            <span class="sb">lightcasso@gmail.com</span>
+          </span>
+          <span class="ar" aria-hidden="true">›</span>
+        </a>
+      </div>
+
+      <p class="apply-note">
+        이메일과 DM은 상담을 진행하는 공간이 아닙니다. 개인적인 상담 내용이나 위기 정보는 보내지 마세요.
+        그 이야기는 상담 시간에, 말하고 싶은 만큼만 꺼내 주세요.
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="foot-brand">빛카소<span class="en">BITCASO</span></p>
+    <p class="foot-tag">마음과 진로를 다시 그리다 · 박채이 (빛카소)</p>
+    <ul class="foot-links">
+      <li><a href="#essay">무료 에세이</a></li>
+      <li><a href="#counsel">상담 안내</a></li>
+      <li><a href="https://www.groble.im/products/JAJRkR" target="_blank" rel="noopener">그로블</a></li>
+      <li><a href="https://soomgo.com/profile/users/19541482" target="_blank" rel="noopener">숨고</a></li>
+      <li><a href="https://www.threads.com/@lightcasso" target="_blank" rel="noopener">스레드</a></li>
+      <li><a href="mailto:lightcasso@gmail.com">문의</a></li>
+    </ul>
+    <p class="foot-fine">
+      © 2026 박채이 (빛카소). 이 페이지는 비의료 1:1 대화·진로 설계 상담을 안내하며, 의료적 진단·치료나 심리검사를 제공하지 않습니다.
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
