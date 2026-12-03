@@ -1,5 +1,5 @@
 /* 체험단 앱 서비스워커 — 네트워크 우선, 실패하면 캐시(오프라인에서도 열림) */
-const CACHE = 'trial-app-v1';
+const CACHE = 'trial-app-v2';
 const ASSETS = [
   './',
   './index.html',
