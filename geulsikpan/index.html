@@ -676,7 +676,7 @@ const bTotal = CARDS.length + rowTotal;
 const doneRows = BOARD.items.reduce((s,i)=> s + (i.rows ? i.rows.filter(r=>r.tag === '발행 완료').length : 0), 0);
 const bDone = CARDS.filter(i=>i.st==='done').length + doneRows;
 const todayStr = (DATA.collectedAt||'').split(' ')[0];
-const bSched = BOARD.items.reduce((s,i)=> s + (i.rows ? i.rows.filter(r=>(r.d||'') > todayStr).length : (i.st==='sched'?1:0)), 0);
+const bSched = BOARD.items.reduce((s,i)=> s + (i.rows ? i.rows.filter(r=>(r.d||'') > todayStr).length : ((i.st==='sched' && (i.date||'') >= todayStr)?1:0)), 0);
 const bReady = CARDS.filter(i=>i.st==='ready').length;
 const dm = d => d ? d.slice(5).replace('-','.') : '';
 const bItems = () => BOARD.items.filter(it => bstate.ch==='all' || it.ch===bstate.ch);
@@ -736,7 +736,7 @@ function bRender(){
     `<button data-c="all" class="${bstate.ch==='all'?'on':''}">전체<span class="c">${bTotal}</span></button>` +
     BOARD.channels.map(c=>`<button data-c="${c.id}" class="${bstate.ch===c.id?'on':''}">${c.emoji} ${esc(c.label)}<span class="c">${chCount(c.id)}</span></button>`).join('');
 
-  const upcoming = bSort(BOARD.items.filter(i=>i.st==='sched')).reverse();
+  const upcoming = bSort(BOARD.items.filter(i=>i.st==='sched' && (i.date||'')>=todayStr)).reverse();
   const nx = document.getElementById('bnext');
   if(upcoming.length){
     const first = upcoming[0];
