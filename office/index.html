@@ -1,0 +1,1634 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>채이의 1인 오피스</title>
+<style>
+/*
+  ── own-look ──
+  이 페이지가 될 수 있는 것 셋:
+   ① 파스텔 종이 다이어리 (종이 + 형광펜)
+   ② 픽셀 도트 게임 맵 (갈색 크레용 + 초록)
+   ③ 저녁 햇살 든 손바닥만 한 사무실 모형 · 디오라마 (따뜻한 나무 · 테라코타 · 크림)
+  고른 것: ③ 손바닥 오피스 모형 — "1인 오피스"는 방마다 들어가 일하는 곳이라, 화면 자체가 그 사무실 모형이 된다.
+  바탕: 따뜻한 오트 리넨 #F2E7D5 (밤에는 불 끈 umber #1B1612, 모형에는 따뜻한 필터)
+  놓는 법: 6개 방(2×3) 사무실 모형 하나가 화면에 통째로 놓이고, 방 이름 배지는 각 방 위·옆에 얹힌다.
+          방을 누르면 모형 아래(넓은 화면에서는 오른쪽)에 그 방의 작업 패널이 펼쳐진다.
+*/
+:root{
+  --bg:#F2E7D5; --dot:rgba(122,88,48,.075);
+  --card:#FCF6EC; --fill:#F5EBDB; --fill2:#EDE0CC;
+  --ink:#38291D; --ink2:#6B5946; --ink3:#9B8975;
+  --line:rgba(90,64,38,.16);
+  --c1:#B0542B; --c1-soft:#F8E1CF;
+  --c2:#536C36; --c2-soft:#E6ECD0;
+  --c3:#7A4970; --c3-soft:#F0DBE6;
+  --c4:#87601E; --c4-soft:#F4E5BB;
+  --c5:#2F6B63; --c5-soft:#D6EBE6;
+  --c6:#3F4E8C; --c6-soft:#DEE2F3;
+  --ok:#3E7A4B; --ok-soft:#DDEEDF;
+  --warn:#9C4F1E; --warn-soft:#FBE4D2;
+  --on-accent:#FFF8EE;
+  --badge:#FFFAF0; --badge-edge:rgba(80,52,24,.18);
+  --shadow:0 1px 0 rgba(255,255,255,.65) inset, 0 12px 28px rgba(95,62,28,.11);
+
+  /* 사무실 모형 팔레트 (라이트) */
+  --fa1:#F8DFC8; --fa2:#F3D3B8;
+  --fb1:#E7EAD3; --fb2:#DDE2C4;
+  --fc1:#F2DEE2; --fc2:#EAD0D6;
+  --fd1:#F5E8C6; --fd2:#EEDFB6;
+  --fm1:#DCEBEA; --fm2:#CDE1DF;
+  --fn1:#E8E6F4; --fn2:#D9D5EB;
+  --wallR:#E9D4B8; --wallL:#F4E4CC; --wallT:#FBF1E0; --wallIn:#E2C9A8; --base:#D9BE9B;
+  --slabL:#D8BF9F; --slabR:#C8AA86; --floorEdge:#8C6A48; --mapShadow:rgba(96,62,28,.20);
+  --glow:#FFD98E; --sky:#F7E0B7; --sky2:#FDF1D9; --frame:#B78B5C; --pole:#6C5A48;
+  --wdT:#EDC594; --wdR:#D8A873; --wdL:#C4905D;
+  --wdT2:#F3D3A8; --wdR2:#E0B584; --wdL2:#CB9C69;
+  --shT:#E6BE8E; --shR:#D2A36F; --shL:#BF905C; --shIn:#9C7950;
+  --scrT:#5A6678; --scrR:#4B5667; --scrL:#3E4858; --scrGlow:#A9CBE6;
+  --kbT:#E9E1D3; --kbR:#D6CCBC; --kbL:#C3B7A5;
+  --potT:#D9815B; --potS:#C06643;
+  --leaf1:#7FA367; --leaf2:#5F8350; --leaf3:#9BB87E; --leaf4:#6E9660;
+  --roseT:#E79C84; --roseR:#DA8468; --roseL:#C87457;
+  --sageT:#A9BC95; --sageR:#96AB82; --sageL:#84986F;
+  --cushT:#F7EAD8; --cushR:#EADBC6; --cushL:#DDCDB6;
+  --boxT:#DDB78C; --boxR:#C99C6C; --boxL:#B68A5C;
+  --boxT2:#E9C9A2; --boxR2:#D6B389; --boxL2:#C29F75;
+  --tape:#F4E2B6; --label:#FFF8EA;
+  --pinkT:#F0A8A2; --pinkR:#E4908A; --pinkL:#D27E78;
+  --mustT:#E9B95B; --mustR:#D9A443; --mustL:#C79133; --ribbon:#FFF3DC;
+  --tblT:#F1D8B4; --tblR:#DFC39B; --tblL:#CDAF84; --tblS:#D9BC90;
+  --mugT:#F8EFE2; --mugS:#E7D8C4; --paper:#FFF9EE; --paper2:#F3E7D3; --sand:#F3DFB4;
+  --board:#FFFDF6; --boardFrame:#C79B6B;
+  --rugA:#FFF5E4; --rugA2:#E7C8A2; --rugB:#F4F0DC; --rugB2:#BFCDA4;
+  --rugC:#FBEDF0; --rugC2:#D8B4BE; --rugD:#FBF1D6; --rugD2:#D7BE7E;
+  --rugE:#EAF4F1; --rugE2:#A9CCC5; --rugF:#EEEBF8; --rugF2:#B9B3DC;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#1B1612; --dot:rgba(255,228,188,.05);
+    --card:#272019; --fill:#31281F; --fill2:#3A2F24;
+    --ink:#F4EADA; --ink2:#C6B4A0; --ink3:#8E7C69;
+    --line:rgba(255,235,210,.14);
+    --c1:#F0A27C; --c1-soft:#4A2E20;
+    --c2:#B3CB8F; --c2-soft:#2E3822;
+    --c3:#D9A6CC; --c3-soft:#3D2A38;
+    --c4:#E3BD6F; --c4-soft:#41341B;
+    --c5:#8FD1C5; --c5-soft:#1F3833;
+    --c6:#A9B6F0; --c6-soft:#262C4A;
+    --ok:#8FC79B; --ok-soft:#223627;
+    --warn:#F0A87C; --warn-soft:#3E2A1C;
+    --on-accent:#1B1612;
+    --badge:#2C241C; --badge-edge:rgba(255,235,210,.16);
+    --shadow:0 1px 0 rgba(255,255,255,.05) inset, 0 12px 30px rgba(0,0,0,.45);
+  }
+  .mapBox svg{ filter: brightness(.74) saturate(.88); }
+}
+*, *::before, *::after{ box-sizing:border-box; }
+html, body{ margin:0; padding:0; max-width:100%; overflow-x:hidden; }
+body{
+  background-color:var(--bg);
+  background-image:radial-gradient(var(--dot) 1.1px, transparent 1.2px);
+  background-size:13px 13px;
+  color:var(--ink);
+  font-family:Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  font-size:15px; line-height:1.5; letter-spacing:-0.01em;
+  -webkit-font-smoothing:antialiased; -webkit-tap-highlight-color:transparent;
+  word-break:keep-all; overflow-wrap:break-word;
+  font-variant-numeric:tabular-nums;
+  padding-bottom:calc(28px + env(safe-area-inset-bottom));
+}
+h1, h2, h3, h4, p, ul, ol{ margin:0; }
+button{ font:inherit; color:inherit; }
+a{ color:inherit; }
+.wrap{ max-width:1040px; margin:0 auto; padding:0 13px; }
+
+/* ── 머리 ── */
+.top{ display:flex; justify-content:space-between; align-items:flex-end; gap:10px; padding:22px 3px 6px; }
+.hi{ min-width:0; }
+.eyebrow{ font-size:12.5px; font-weight:700; color:var(--ink2); }
+h1{ font-family:Jua, Pretendard, sans-serif; font-weight:400; font-size:29px; line-height:1.12; margin-top:3px; letter-spacing:-.015em; }
+.total{ flex:none; text-align:right; }
+.tPct{ display:block; font-family:Jua, Pretendard, sans-serif; font-size:26px; line-height:1; color:var(--c1); }
+.tSub{ display:block; margin-top:3px; font-size:11.5px; font-weight:700; color:var(--ink2); }
+.tSub b{ color:var(--ink); }
+
+/* ── 모형 지도 ── */
+.office{ padding:0; }
+.mapBox{ position:relative; width:100%; }
+.mapBox svg{ display:block; width:100%; height:auto; }
+.roomHit{
+  position:absolute; z-index:1; padding:0; margin:0; border:0; background:transparent; cursor:pointer;
+  clip-path:polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  -webkit-clip-path:polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  transition:background .15s;
+}
+.roomHit:active{ background:rgba(255,247,230,.30); }
+.roomHit:focus-visible{ background:rgba(255,247,230,.22); outline:none; }
+
+.badge{
+  position:absolute; left:var(--bx); top:var(--by); transform:translate(-50%,-50%);
+  z-index:2; display:flex; flex-direction:column; gap:1px; align-items:stretch;
+  min-width:0; min-height:44px; padding:5px 8px 6px; border-radius:13px;
+  background:var(--badge); color:var(--ink);
+  border:1.5px solid var(--badge-edge);
+  box-shadow:0 6px 14px rgba(74,48,22,.18);
+  cursor:pointer; text-align:left;
+  transition:transform .12s ease-out, box-shadow .12s;
+}
+.badge:active{ transform:translate(-50%,-50%) scale(.96); }
+.badge[aria-pressed="true"]{ border-color:var(--accent); box-shadow:0 0 0 2.5px var(--accent-soft), 0 8px 16px rgba(74,48,22,.22); }
+.bName{ font-family:Jua, Pretendard, sans-serif; font-size:13.5px; line-height:1.12; white-space:nowrap; letter-spacing:-.01em; }
+.bRow{ display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-size:11.5px; font-weight:700; color:var(--ink2); }
+.bPct{ color:var(--accent); }
+.bBar{ display:block; height:3px; border-radius:99px; background:var(--fill2); overflow:hidden; }
+.bFill{ display:block; height:100%; width:0; border-radius:99px; background:var(--accent); transition:width .2s ease-out; }
+.mapHint{ text-align:center; font-size:12.5px; color:var(--ink2); margin-top:4px; padding:0 8px; }
+
+/* 방별 포인트 색 */
+[data-room-btn="content"], [data-panel="content"]{ --accent:var(--c1); --accent-soft:var(--c1-soft); }
+[data-room-btn="campaign"], [data-panel="campaign"]{ --accent:var(--c2); --accent-soft:var(--c2-soft); }
+[data-room-btn="bitcaso"], [data-panel="bitcaso"]{ --accent:var(--c3); --accent-soft:var(--c3-soft); }
+[data-room-btn="munto"], [data-panel="munto"]{ --accent:var(--c5); --accent-soft:var(--c5-soft); }
+[data-room-btn="study"], [data-panel="study"]{ --accent:var(--c4); --accent-soft:var(--c4-soft); }
+[data-room-btn="first"], [data-panel="first"]{ --accent:var(--c6); --accent-soft:var(--c6-soft); }
+
+/* ── 방 탭(좁은 화면 전용) ── */
+.layout{ display:block; }
+.roomTabs{ display:flex; gap:6px; margin:14px 1px 10px; overflow-x:auto; scrollbar-width:none; }
+.roomTabs::-webkit-scrollbar{ display:none; }
+.roomTab{
+  flex:1 0 auto; min-height:44px; padding:0 9px; border-radius:14px; border:1.5px solid var(--line);
+  background:var(--card); color:var(--ink2); font-size:13px; font-weight:800; white-space:nowrap; cursor:pointer;
+  transition:transform .12s ease-out;
+}
+.roomTab:active{ transform:scale(.97); }
+.roomTab[aria-pressed="true"]{ background:var(--accent); border-color:var(--accent); color:var(--on-accent); }
+
+/* ── 방 패널 ── */
+.panel{ background:var(--card); border-radius:24px; padding:18px 15px 20px; box-shadow:var(--shadow); scroll-margin-top:10px; }
+.panel[hidden]{ display:none; }
+.pHead{ display:flex; align-items:center; gap:10px; }
+.pEmoji{ font-size:30px; line-height:1; flex:none; }
+.pHeadTxt{ min-width:0; flex:1; }
+.pHead h2{ font-family:Jua, Pretendard, sans-serif; font-weight:400; font-size:22px; line-height:1.15; letter-spacing:-.01em; }
+.pSub{ font-size:12px; color:var(--ink2); margin-top:2px; }
+.pStat{ flex:none; font-family:Jua, Pretendard, sans-serif; font-size:19px; color:var(--accent); white-space:nowrap; }
+.pStat span{ font-family:Pretendard, sans-serif; font-size:12.5px; font-weight:700; color:var(--ink2); }
+
+.sec{ font-size:14px; font-weight:800; margin:20px 0 8px; display:flex; align-items:baseline; gap:7px; flex-wrap:wrap; }
+.sec small{ font-size:11.5px; font-weight:700; color:var(--ink2); }
+.lead{ font-size:13.2px; color:var(--ink2); line-height:1.5; margin-top:8px; }
+
+.dots{ list-style:none; padding:0; }
+.dots li{ position:relative; padding-left:15px; font-size:13.3px; line-height:1.5; margin:6px 0; }
+.dots li::before{ content:""; position:absolute; left:3px; top:8px; width:5px; height:5px; border-radius:50%; background:var(--accent); }
+.dots li b{ font-weight:800; }
+
+.sched{ list-style:none; padding:0; }
+.sched li{ display:grid; grid-template-columns:82px 46px minmax(0,1fr); column-gap:5px; align-items:baseline; padding:6px 1px; font-size:13px; line-height:1.4; }
+.sched .tm{ font-size:11.5px; font-weight:800; }
+.sched .ch{ font-size:11.5px; font-weight:800; color:var(--accent); }
+.sched .ti{ min-width:0; }
+
+.checks{ list-style:none; padding:0; display:flex; flex-direction:column; gap:6px; }
+.chk{
+  display:flex; align-items:flex-start; gap:10px; width:100%; min-height:48px; padding:10px 11px;
+  border:0; border-radius:14px; background:var(--fill); color:var(--ink);
+  text-align:left; font-size:13.4px; line-height:1.42; cursor:pointer;
+  transition:transform .12s ease-out, background .15s;
+}
+.chk:active{ transform:scale(.985); }
+.chk .bx{
+  flex:none; width:22px; height:22px; border-radius:7px; border:1.6px solid var(--ink3);
+  background:var(--card); display:grid; place-items:center; margin-top:0;
+  transition:background .15s, border-color .15s;
+}
+.chk .bx svg{ width:14px; height:14px; color:var(--on-accent); opacity:0; transform:scale(.6); transition:opacity .15s, transform .15s ease-out; }
+.chk[aria-checked="true"] .bx{ background:var(--accent); border-color:var(--accent); }
+.chk[aria-checked="true"] .bx svg{ opacity:1; transform:scale(1); }
+.chk .ct{ min-width:0; flex:1; }
+.chk .ct b{ display:block; font-weight:800; }
+.chk .ct small{ display:block; font-size:11.8px; font-weight:600; color:var(--ink2); margin-top:2px; line-height:1.42; }
+.chk[aria-checked="true"] .ct b{ text-decoration:line-through; text-decoration-color:var(--ink3); color:var(--ink2); }
+.chk[aria-checked="true"] .ct small{ color:var(--ink3); }
+
+.due{ font-style:normal; display:inline-block; margin-left:3px; padding:1px 7px; border-radius:999px; font-size:11px; font-weight:800; vertical-align:1px; background:var(--accent-soft); color:var(--accent); }
+.due.soon{ background:var(--warn-soft); color:var(--warn); }
+.due.today{ background:var(--warn); color:var(--on-accent); }
+.due.over{ background:var(--fill2); color:var(--ink3); }
+
+.mini{ background:var(--fill); border-radius:16px; padding:11px 12px; margin-top:8px; }
+.mini h4{ font-size:13.5px; font-weight:800; display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.mini p{ font-size:12.8px; color:var(--ink2); line-height:1.5; margin-top:3px; }
+.mini p b{ color:var(--ink); }
+
+/* 🤖 5인 AI 팀 & 부수익 공식 카드 (콘텐츠실) */
+.formula{ margin-top:8px; border-radius:18px; background:var(--fill); padding:12px; }
+.formula .fLead{ font-size:12.8px; line-height:1.5; color:var(--ink2); margin:0 2px 2px; }
+.formula .fLead b{ color:var(--ink); font-weight:800; }
+.formula .fCard{ background:var(--card); border-radius:14px; padding:11px 12px 12px; margin-top:8px; }
+.formula .fHead{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; font-size:13.4px; font-weight:800; line-height:1.3; }
+.formula .fHead .tag{ margin-left:auto; flex:none; padding:1px 8px; border-radius:999px; font-size:10.5px; font-weight:800; background:var(--accent-soft); color:var(--accent); }
+.formula ul{ list-style:none; padding:0; margin:7px 0 0; }
+.formula ul li{ position:relative; padding-left:13px; font-size:12.8px; line-height:1.5; margin-top:5px; }
+.formula ul li::before{ content:""; position:absolute; left:2px; top:7px; width:4px; height:4px; border-radius:50%; background:var(--accent); }
+.formula ul li:first-child{ margin-top:0; }
+.formula ul li b{ font-weight:800; }
+.fFlow{ list-style:none; counter-reset:fx; padding:0; margin:8px 0 0; display:flex; flex-direction:column; gap:5px; }
+.fFlow li{ counter-increment:fx; display:flex; align-items:flex-start; gap:8px; padding:7px 9px; border-radius:11px; background:var(--fill); font-size:12.8px; line-height:1.4; }
+.fFlow li::before{ content:counter(fx); flex:none; width:19px; height:19px; margin-top:1px; border-radius:50%; background:var(--accent); color:var(--on-accent); font-size:11px; font-weight:800; display:grid; place-items:center; }
+.fFlow .ft{ min-width:0; flex:1; }
+.fFlow .ft b{ display:block; font-weight:800; }
+.fFlow .ft small{ display:block; font-size:11.8px; font-weight:600; line-height:1.42; color:var(--ink2); }
+.fFlow li.mine{ background:var(--accent-soft); }
+.fFlow li.mine .ft small{ color:var(--ink); }
+.pill{ display:inline-block; padding:1px 7px; border-radius:999px; font-size:11px; font-weight:800; background:var(--accent-soft); color:var(--accent); }
+.pill.ok{ background:var(--ok-soft); color:var(--ok); }
+.pill.wait{ background:var(--warn-soft); color:var(--warn); }
+
+.qlist{ list-style:none; counter-reset:q; padding:0; margin-top:8px; }
+.qlist li{ counter-increment:q; position:relative; padding:8px 10px 8px 34px; background:var(--fill); border-radius:12px; font-size:13px; line-height:1.42; margin-top:5px; }
+.qlist li::before{ content:counter(q); position:absolute; left:9px; top:8px; width:18px; height:18px; border-radius:50%; background:var(--accent); color:var(--on-accent); font-size:11px; font-weight:800; display:grid; place-items:center; }
+
+.days{ display:grid; grid-template-columns:repeat(6, minmax(0,1fr)); gap:5px; margin-top:8px; }
+.day{
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+  min-height:46px; padding:3px 0; border:0; border-radius:11px; background:var(--fill); color:var(--ink2);
+  cursor:pointer; transition:transform .12s ease-out, background .15s;
+}
+.day:active{ transform:scale(.95); }
+.day .dn{ font-size:12px; font-weight:800; }
+.day small{ font-size:9.5px; font-weight:700; opacity:.85; }
+.day[aria-pressed="true"]{ background:var(--accent); color:var(--on-accent); }
+.day[aria-pressed="true"] small{ color:var(--on-accent); opacity:.82; }
+.day.now{ box-shadow:inset 0 0 0 1.8px var(--accent); }
+
+.idea{ background:var(--fill); border-radius:14px; margin-top:7px; overflow:hidden; }
+.idea summary{ display:flex; align-items:center; gap:8px; min-height:48px; padding:9px 11px; cursor:pointer; list-style:none; font-size:13.4px; font-weight:800; line-height:1.35; }
+.idea summary::-webkit-details-marker{ display:none; }
+.idea summary .num{ flex:none; width:20px; height:20px; border-radius:50%; background:var(--accent); color:var(--on-accent); font-size:11px; font-weight:800; display:grid; place-items:center; }
+.idea summary .it{ flex:1; min-width:0; }
+.idea summary .cv{ flex:none; width:18px; height:18px; color:var(--ink2); transition:transform .15s ease-out; }
+.idea[open] summary .cv{ transform:rotate(180deg); }
+.idea .body{ padding:0 12px 12px 39px; font-size:12.9px; line-height:1.55; }
+.idea .body p{ margin:3px 0; }
+.idea .body .k{ font-weight:800; color:var(--accent); margin-right:4px; }
+.idea .body ul{ padding-left:14px; margin:3px 0 0; }
+.idea .body li{ margin:3px 0; }
+.idea .src{ font-size:11.5px; color:var(--ink2); overflow-wrap:anywhere; margin-top:5px; }
+.idea .src a{ color:var(--ink2); }
+
+.ask{
+  display:flex; align-items:center; gap:9px; min-height:48px; padding:11px 13px; margin-top:8px;
+  border-radius:15px; background:var(--accent-soft); color:var(--ink); text-decoration:none;
+  font-size:13.2px; font-weight:800; line-height:1.38;
+  transition:transform .12s ease-out;
+}
+.ask:active{ transform:scale(.985); }
+.ask svg{ flex:none; width:18px; height:18px; color:var(--accent); }
+.ask span{ flex:1; min-width:0; }
+
+.note{
+  display:block; width:100%; min-height:96px; resize:vertical; padding:11px 12px; margin-top:2px;
+  border-radius:14px; border:1.6px solid transparent; background:var(--fill); color:var(--ink);
+  font:inherit; font-size:13.3px; line-height:1.55;
+}
+.note::placeholder{ color:var(--ink3); }
+.note:focus{ outline:none; border-color:var(--accent); background:var(--card); }
+
+.foot{ margin:18px 5px 0; font-size:11.5px; color:var(--ink2); line-height:1.6; }
+
+@media (min-width: 900px){
+  .wrap{ padding:0 24px; }
+  .top{ padding-top:30px; }
+  h1{ font-size:34px; }
+  .layout{ display:grid; grid-template-columns:436px minmax(0,1fr); gap:26px; align-items:start; }
+  .office{ position:sticky; top:16px; }
+  .roomTabs{ display:none; }
+  .panels{ min-width:0; }
+  .panel{ padding:24px 24px 26px; }
+  .days{ grid-template-columns:repeat(7, minmax(0,1fr)); }
+}
+@media (max-width: 359px){
+  .badge{ padding:4px 6px 5px; }
+  .bName{ font-size:12px; }
+  .bRow{ font-size:10.5px; }
+  .sched li{ grid-template-columns:74px 42px minmax(0,1fr); column-gap:4px; font-size:12.4px; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header class="top">
+    <div class="hi">
+      <p class="eyebrow">12월 21일 월요일 · 오늘의 오피스</p>
+      <h1>채이의 1인 오피스</h1>
+    </div>
+    <div class="total" aria-live="polite">
+      <span class="tPct" id="totalPct">0%</span>
+      <span class="tSub"><b id="totalDone">0</b> / <span id="totalAll">0</span> 완료</span>
+    </div>
+  </header>
+
+  <div class="layout">
+
+    <section class="office" aria-label="채이의 1인 오피스 평면도">
+      <div class="mapBox">
+        <svg id="officeMap" viewBox="-238 -96 584 458" role="img" aria-label="여섯 개의 방이 있는 아이소메트릭 1인 오피스 모형"></svg>
+
+        <!-- 방 누르기 (방 바닥 다이아몬드) -->
+        <button type="button" class="roomHit" data-room-btn="content" aria-pressed="false" aria-label="콘텐츠실 열기" tabindex="-1" aria-hidden="true"
+                style="left:22.26%; top:20.96%; width:36.99%; height:27.95%"></button>
+        <button type="button" class="roomHit" data-room-btn="campaign" aria-pressed="false" aria-label="체험단실 열기" tabindex="-1" aria-hidden="true"
+                style="left:40.75%; top:34.93%; width:36.99%; height:27.95%"></button>
+        <button type="button" class="roomHit" data-room-btn="bitcaso" aria-pressed="false" aria-label="빛카소 상담실 열기" tabindex="-1" aria-hidden="true"
+                style="left:59.25%; top:48.91%; width:36.99%; height:27.95%"></button>
+        <button type="button" class="roomHit" data-room-btn="munto" aria-pressed="false" aria-label="문토 공부방실 열기" tabindex="-1" aria-hidden="true"
+                style="left:3.77%; top:34.93%; width:36.99%; height:27.95%"></button>
+        <button type="button" class="roomHit" data-room-btn="study" aria-pressed="false" aria-label="공부·취업실 열기" tabindex="-1" aria-hidden="true"
+                style="left:22.26%; top:48.91%; width:36.99%; height:27.95%"></button>
+        <button type="button" class="roomHit" data-room-btn="first" aria-pressed="false" aria-label="첫길연구소 열기" tabindex="-1" aria-hidden="true"
+                style="left:40.75%; top:62.88%; width:36.99%; height:27.95%"></button>
+
+        <!-- 방 이름 배지 (6개 — 좌표는 preview.py 배지 겹침 검사와 같은 값) -->
+        <button type="button" class="badge" data-room-btn="content" aria-pressed="false"
+                style="--bx:34%; --by:12.5%" aria-label="콘텐츠실 열기">
+          <span class="bName">🎬 콘텐츠실</span>
+          <span class="bRow"><span class="bCount" data-count="content">0/0</span><span class="bPct" data-pct="content">0%</span></span>
+          <span class="bBar"><span class="bFill" data-fill="content"></span></span>
+        </button>
+        <button type="button" class="badge" data-room-btn="campaign" aria-pressed="false"
+                style="--bx:66.5%; --by:25%" aria-label="체험단실 열기">
+          <span class="bName">🎁 체험단실</span>
+          <span class="bRow"><span class="bCount" data-count="campaign">0/0</span><span class="bPct" data-pct="campaign">0%</span></span>
+          <span class="bBar"><span class="bFill" data-fill="campaign"></span></span>
+        </button>
+        <button type="button" class="badge" data-room-btn="bitcaso" aria-pressed="false"
+                style="--bx:83%; --by:52%" aria-label="빛카소 상담실 열기">
+          <span class="bName">🌿 빛카소<br>상담실</span>
+          <span class="bRow"><span class="bCount" data-count="bitcaso">0/0</span><span class="bPct" data-pct="bitcaso">0%</span></span>
+          <span class="bBar"><span class="bFill" data-fill="bitcaso"></span></span>
+        </button>
+        <button type="button" class="badge" data-room-btn="munto" aria-pressed="false"
+                style="--bx:14.5%; --by:44%" aria-label="문토 공부방실 열기">
+          <span class="bName">🪑 문토<br>공부방실</span>
+          <span class="bRow"><span class="bCount" data-count="munto">0/0</span><span class="bPct" data-pct="munto">0%</span></span>
+          <span class="bBar"><span class="bFill" data-fill="munto"></span></span>
+        </button>
+        <button type="button" class="badge" data-room-btn="study" aria-pressed="false"
+                style="--bx:44%; --by:59%" aria-label="공부·취업실 열기">
+          <span class="bName">📚 공부<br>취업실</span>
+          <span class="bRow"><span class="bCount" data-count="study">0/0</span><span class="bPct" data-pct="study">0%</span></span>
+          <span class="bBar"><span class="bFill" data-fill="study"></span></span>
+        </button>
+        <button type="button" class="badge" data-room-btn="first" aria-pressed="false"
+                style="--bx:65%; --by:86%" aria-label="첫길연구소 열기">
+          <span class="bName">🚀 첫길<br>연구소</span>
+          <span class="bRow"><span class="bCount" data-count="first">0/0</span><span class="bPct" data-pct="first">0%</span></span>
+          <span class="bBar"><span class="bFill" data-fill="first"></span></span>
+        </button>
+      </div>
+      <p class="mapHint">방을 누르면 그 방의 할 일과 메모가 열려요</p>
+    </section>
+
+    <section class="panels" aria-label="방 상세">
+
+      <!-- 좁은 화면용 방 전환 탭 -->
+      <nav class="roomTabs" aria-label="방 선택">
+        <button type="button" class="roomTab" data-room-btn="content" aria-pressed="true">🎬 콘텐츠실</button>
+        <button type="button" class="roomTab" data-room-btn="campaign" aria-pressed="false">🎁 체험단실</button>
+        <button type="button" class="roomTab" data-room-btn="bitcaso" aria-pressed="false">🌿 빛카소 상담</button>
+        <button type="button" class="roomTab" data-room-btn="munto" aria-pressed="false">🪑 문토 공부방</button>
+        <button type="button" class="roomTab" data-room-btn="study" aria-pressed="false">📚 공부·취업실</button>
+        <button type="button" class="roomTab" data-room-btn="first" aria-pressed="false">🚀 첫길연구소</button>
+      </nav>
+
+      <!-- ───────────────────────── 🎬 콘텐츠실 ───────────────────────── -->
+      <article class="panel" data-panel="content" id="panel-content" aria-labelledby="h-content">
+        <header class="pHead">
+          <span class="pEmoji" aria-hidden="true">🎬</span>
+          <div class="pHeadTxt">
+            <h2 id="h-content">콘텐츠실</h2>
+            <p class="pSub">오늘 5채널 예약 · 이번 주 포인트 · 소재 노트</p>
+          </div>
+          <span class="pStat"><b data-pcount="content">0</b> / <span data-ptotal="content">0</span></span>
+        </header>
+
+        <h3 class="sec">오늘(12/21) 채널별 예약 <small>12/21 09:06 기준</small></h3>
+        <ul class="sched">
+          <li><span class="tm">04:00</span><span class="ch">블로그</span><span class="ti">창문 단열 뽁뽁이 붙이는 법</span></li>
+          <li><span class="tm">05:00</span><span class="ch">블로그</span><span class="ti">평택 마나우스그릴 송탄 슈하스코 후기 (체험단)</span></li>
+          <li><span class="tm">06:00</span><span class="ch">블로그</span><span class="ti">CU 생초코파이 341kcal 솔직 후기</span></li>
+          <li><span class="tm">06:00</span><span class="ch">클립</span><span class="ti">쿠우쿠우 골드 부산서면점 (v5 · 22.15초)</span></li>
+          <li><span class="tm">06:00</span><span class="ch">인스타</span><span class="ti">일상툰 31화 피드 + 릴스</span></li>
+          <li><span class="tm">06:00</span><span class="ch">유튜브</span><span class="ti">일상툰 31화 쇼츠 (고정 댓글 완료)</span></li>
+          <li><span class="tm">18:00</span><span class="ch">유튜브</span><span class="ti">이베야 스테인 와이프 쇼츠</span></li>
+          <li><span class="tm">19:00</span><span class="ch">하소연</span><span class="ti">「화가 나는데 화도 못 내고 참을 때」</span></li>
+          <li><span class="tm">06:00~22:30</span><span class="ch">스레드</span><span class="ti">채이 12건 예약 (답글 2건 · 20:30 첫 댓글 URL 대기)</span></li>
+          <li><span class="tm">—</span><span class="ch">빛카소</span><span class="ti">스레드 10편 — 폰에서 예약 대기</span></li>
+        </ul>
+
+        <h3 class="sec">이번 주 핵심 포인트</h3>
+        <ul class="dots">
+          <li>오늘은 <b>글식판 최신화 요일</b>(월·수·금).</li>
+          <li><b>크리스마스 주간(12/22~27) 패키지 완성</b> — 일상툰 32~37화 + 하소연 쇼츠 6편. 35~37화는 공부방 소재에서 일상 소재로 교체.</li>
+          <li>내일 04:00 루틴은 오늘 스레드 12건을 <b>다시 예약하지 않기</b>.</li>
+          <li><b>12/25(금)</b> 제95회 AT 결과 발표.</li>
+          <li>12/24~27 블로그 6편 · 주말 쇼츠 준비 완료.</li>
+        </ul>
+
+        <h3 class="sec">🤖 5인 AI 팀 &amp; 부수익 공식 <small>content-playbook 7번 · 12/21 확정</small></h3>
+        <div class="formula">
+          <p class="fLead">채널은 <b>검색 유입 → 방문자·쇼핑커넥트·유료상담·공부방</b>으로 잇는다. 조사·초안은 5인 AI 팀, 최종 검수·예약은 뚜비.</p>
+
+          <div class="fCard">
+            <div class="fHead">📝 블로그 · 검색 + 쇼핑커넥트 전환 <span class="tag">제목·도입·링크</span></div>
+            <ul>
+              <li><b>제목</b> 메인 키워드를 앞 15자 안에, 끝은 <b>추천·비교·후기·정착템</b> (20~35자 · 대괄호 X)</li>
+              <li><b>도입부</b> 인사 직후 <b>① 공감·고민 → ② 기존 실패 경험 → ③ 해결책·전후 비교 예고</b> 3줄</li>
+              <li><b>쇼핑커넥트</b> 소제목 1(고민)엔 넣지 않고 <b>소제목 3(Before/After 직후)·소제목 5(마무리 요약)</b>에 집중</li>
+              <li><b>앵커 문구</b> "여기서 사세요" 대신 <b>"제가 주문한 [옵션] 가격·재고 확인하기"</b></li>
+            </ul>
+          </div>
+
+          <div class="fCard">
+            <div class="fHead">🧵 스레드 · 유입 다리 &amp; 훅 <span class="tag">하루 10편</span></div>
+            <ul>
+              <li>하루 10편 중 <b>최소 2편</b>은 블로그·올리브영·문토·유료상담(크몽·그로블)으로 이어지는 <b>유입 다리 글</b>(첫 댓글 링크)</li>
+              <li>첫 줄 훅은 <b>실제 수치 · 반전 · 선택 질문</b>으로 답글·클릭 유도</li>
+            </ul>
+          </div>
+
+          <div class="fCard">
+            <div class="fHead">📺 유튜브 쇼츠 · 구독자 전환 <span class="tag">18:00</span></div>
+            <ul>
+              <li>단발성 리뷰보다 <b>'자취·절약·리빙 꿀템' 고정 시리즈</b>로 묶어 구독 전환 유도</li>
+            </ul>
+          </div>
+
+          <div class="fCard">
+            <div class="fHead">🤖 주간 5인 AI 팀 분업 루틴 <span class="tag">이 순서로</span></div>
+            <ol class="fFlow">
+              <li><span class="ft"><b>Perplexity</b><small>실시간 쇼핑인사이트 · 시즌 키워드</small></span></li>
+              <li><span class="ft"><b>Gemini</b><small>상위 1~3위 구조 · SEO</small></span></li>
+              <li><span class="ft"><b>Grok</b><small>3초 바이럴 훅</small></span></li>
+              <li><span class="ft"><b>ChatGPT</b><small>대량 초안</small></span></li>
+              <li><span class="ft"><b>버드</b><small>셋톡 방 · 네이버 블로그·클립 예약 전담</small></span></li>
+              <li class="mine"><span class="ft"><b>뚜비 (메인)</b><small>최종 검수 · 실데이터 대조 · 인스타·유튜브·스레드 예약</small></span></li>
+            </ol>
+          </div>
+        </div>
+
+        <h3 class="sec">오늘 기획 체크리스트</h3>
+        <ul class="checks">
+          <li><button type="button" class="chk" role="checkbox" aria-checked="false" data-key="office.chk.content.blog">
+            <span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.6l4.4 4.4L19 7.4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="ct"><b>04·05·06시 블로그 3편 발행 확인</b><small>뽁뽁이 · 마나우스그릴 · CU 생초코파이</small></span>
+          </button></li>
+          <li><button type="button" class="chk" role="checkbox" aria-checked="false" data-key="office.chk.content.video">
+            <span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.6l4.4 4.4L19 7.4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="ct"><b>06:00 클립 · 인스타 · 일상툰 31화 쇼츠 공개 확인</b><small>쿠우쿠우 클립 · 인스타 피드·릴스 · 유튜브 쇼츠</small></span>
+          </button></li>
+          <li><button type="button" class="chk" role="checkbox" aria-checked="false" data-key="office.chk.content.evening">
+            <span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.6l4.4 4.4L19 7.4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="ct"><b>18:00 이베야 쇼츠 · 19:00 하소연 쇼츠 공개 확인</b><small>채이 유튜브 18:00 · 하소연 유튜브 19:00</small></span>
+          </button></li>
+          <li><button type="button" class="chk" role="checkbox" aria-checked="false" data-key="office.chk.content.reply">
+            <span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.6l4.4 4.4L19 7.4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="ct"><b>20:30 쿠우쿠우 스레드 첫 댓글에 클립 URL 연결</b><small>06:00 클립(쿠우쿠우) 실제 URL 확인 → 첫 댓글에 넣기</small></span>
+          </button></li>
+          <li><button type="button" class="chk" role="checkbox" aria-checked="false" data-key="office.chk.content.idea">
+            <span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.6l4.4 4.4L19 7.4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="ct"><b>오늘 소재 노트 4건 중 내일 콘텐츠에 쓸 1개 고르기</b><small>아래 '오늘 소재 노트' 펼쳐 보기</small></span>
+          </button></li>
+          <li><button type="button" class="chk" role="checkbox" aria-checked="false" data-key="office.chk.content.brief">
+            <span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.6l4.4 4.4L19 7.4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="ct"><b>20:00 저녁 브리핑에서 오늘 결과 확인</b><small>발행·게시 결과를 모아서 점검</small></span>
+          </button></li>
+        </ul>
+
+        <h3 class="sec">오늘 소재 노트 <small>work/content-ideas.md · 12/21 추가 4건</small></h3>
+
+        <details class="idea">
+          <summary>
+            <span class="num">1</span>
+            <span class="it">보육원 퇴소 후 15년 만에 열어 본 원장님 편지 (달콤티비)</span>
+            <svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </summary>
+          <div class="body">
+            <p><span class="k">핵심</span>보육원 퇴소 날 받은 봉투("정말 힘들 때 열어 봐라")를 15년 뒤 결혼 준비 중 열어 보니, 갓난아기 사진과 함께 "네가 온 날(3월 14일)을 기억한다. 너를 기다리고 반긴 사람이 세상에 한 명은 있었다는 걸 기억해라"는 편지가 있었다. 원장님을 혼주석에 모시고 결혼식도 3월 14일로 잡았다.</p>
+            <ul>
+              <li><b>빛카소 · 하소연</b> — "세상에 내 편이 단 한 사람만 있어도 살아갈 힘이 난다" / 자립·버팀목·따뜻한 기억 테마</li>
+              <li><b>첫길연구소 · 아동시설</b> — 보육원·자립준비청년의 현실과 '기다려 주는 어른'의 의미</li>
+            </ul>
+            <p class="src">출처 · <a href="https://youtube.com/post/Ugkx6jYW59cbIgVqXMA8NPNuOzHTjHqBobVo" rel="noopener">youtube.com/post/Ugkx6jYW59cbIgVqXMA8NPNuOzHTjHqBobVo</a></p>
+          </div>
+        </details>
+
+        <details class="idea">
+          <summary>
+            <span class="num">2</span>
+            <span class="it">힘든 사람 위로하는 올바른 방법 — 샤이니 종현 (스레드 @miye_onnm)</span>
+            <svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </summary>
+          <div class="body">
+            <p><span class="k">핵심</span>섣부른 해결책·조언("힘내", "이렇게 해봐") 대신, 그냥 그 사람의 이야기를 끝까지 들어 주는 것.</p>
+            <ul>
+              <li><b>빛카소</b> — 내담자 이야기를 먼저 듣는 상담 톤·진심 글</li>
+            </ul>
+            <p class="src">출처 · <a href="https://www.threads.com/share/ES4neQWz2" rel="noopener">threads.com/share/ES4neQWz2</a></p>
+          </div>
+        </details>
+
+        <details class="idea">
+          <summary>
+            <span class="num">3</span>
+            <span class="it">잘 배운 사람의 좋은 대화 습관 12가지 — 쇼펜하우어 『고슴도치 딜레마』</span>
+            <svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </summary>
+          <div class="body">
+            <p><span class="k">1~4</span>말을 중간에 끊지 않는다 · 곤란해도 둘러대지 않는다 · 모르면 모른다고 묻는다 · 가르치듯 말하지 않는다</p>
+            <p><span class="k">5~8</span>칭찬을 부풀리지 않는다 · 생각이 같으면 바로 동의한다 · 남의 소문을 옮기지 않는다 · 어려운 말로 포장하지 않는다</p>
+            <p><span class="k">9~12</span>할 말만 하고 멈춘다 · 요점부터 말한다 · 함부로 단정하지 않는다 · 듣고 있다는 걸 보여 준다</p>
+            <ul>
+              <li><b>빛카소 · 하소연</b> — 인간관계·대화법·상담자가 지키는 태도 숏폼/스레드</li>
+            </ul>
+            <p class="src">출처 · <a href="https://youtube.com/post/UgkxsYDEmX2VkeAD_BHlpl7-LdEiSifZxXys" rel="noopener">youtube.com/post/UgkxsYDEmX2VkeAD_BHlpl7-LdEiSifZxXys</a></p>
+          </div>
+        </details>
+
+        <details class="idea">
+          <summary>
+            <span class="num">4</span>
+            <span class="it">피클로 만든 '1인 AI 회사' 아이소메트릭 오피스 미니앱 (스레드 @seowon.ssam)</span>
+            <svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </summary>
+          <div class="body">
+            <p><span class="k">핵심</span>유튜브·스레드·기획·실행 팀 방을 나눈 아이소메트릭 오피스 대시보드. 방을 누르면 체크리스트·메모장이 열리고, 매일 정해진 시각에 기획팀이 주제를 뽑아 보고하도록 자동화 연결.</p>
+            <ul>
+              <li><b>이 미니앱의 원형 아이디어</b> — 채이 님의 5채널 + 빛카소 상담팀 오피스로 확장 가능</li>
+            </ul>
+            <p class="src">출처 · <a href="https://www.threads.com/@seowon.ssam/post/DhJv8Y4pEmZ" rel="noopener">threads.com/@seowon.ssam/post/DhJv8Y4pEmZ</a></p>
+          </div>
+        </details>
+
+        <h3 class="sec">콘텐츠실 메모</h3>
+        <textarea class="note" data-note-key="office.note.content" aria-label="콘텐츠실 메모" rows="4" placeholder="오늘 소재 아이디어, 내일 찍을 컷, 기억할 것…"></textarea>
+
+        <h3 class="sec">한마디 부탁하기</h3>
+        <a class="ask" href="prompt:채이의 1인 오피스 콘텐츠실에서 오늘 소재 추천해 줘">
+          <span>채이의 1인 오피스 콘텐츠실에서 오늘 소재 추천해 줘</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="ask" href="prompt:채이의 1인 오피스 콘텐츠실에 이번 주 크리스마스 주간 예약 현황을 정리해 줘">
+          <span>채이의 1인 오피스 콘텐츠실에 이번 주 크리스마스 주간 예약 현황을 정리해 줘</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </article>
+
+      <!-- ───────────────────────── 🎁 체험단실 ───────────────────────── -->
+      <article class="panel" data-panel="campaign" id="panel-campaign" aria-labelledby="h-campaign" hidden>
+        <header class="pHead">
+          <span class="pEmoji" aria-hidden="true">🎁</span>
+          <div class="pHeadTxt">
+            <h2 id="h-campaign">체험단실</h2>
+            <p class="pSub">이번 주 마감 임박 · 12/22 ~ 12/30</p>
+          </div>
+          <span class="pStat"><b data-pcount="campaign">0</b> / <span data-ptotal="campaign">0</span></span>
+        </header>
+
+        <h3 class="sec">이번 주 마감 체크리스트 <small>마감 빠른 순</small></h3>
+        <ul class="checks">
+          <li><button type="button" class="chk" role="checkbox" aria-checked="false" data-key="office.chk.campaign.chamasil">
+            <span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.6l4.4 4.4L19 7.4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="ct"><b>차마실길 — 배너·URL 등록<em class="due" data-due="2026-12-22">D-1</em></b><small>오늘 14:30 PC · 강남맛집 cp/?id=2368399 · 블로그 224518701873 · 스폰서 배너 복붙 후 URL 등록</small></span>
+          </button></li>
+          <li><button type="button" class="chk" role="checkbox" aria-checked="false" data-key="office.chk.campaign.theater">
+            <span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.6l4.4 4.4L19 7.4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="ct"><b>연극 〈동상이몽〉 — 후기 게시 + DM + NOL티켓 리뷰<em class="due" data-due="2026-12-23">D-2</em></b><small>12/20 16:30 대학로 봄날아트홀 2관 관람 · 블로그·v5 클립(25.13초)·인스타 캡션 완성 · @dongS2mong DM</small></span>
+          </button></li>
+          <li><button type="button" class="chk" role="checkbox" aria-checked="false" data-key="office.chk.campaign.dangtalk">
+            <span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.6l4.4 4.4L19 7.4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="ct"><b>DT당톡스피치 — 강의 듣고 블로그 후기<em class="due" data-due="2026-12-24">D-3</em></b><small>dangtalk.co.kr 가입·수강권 신청 완료(12/20) · 수강권 문자 확인 → 강의 화면·첨부파일 캡처·영상·소감</small></span>
+          </button></li>
+          <li><button type="button" class="chk" role="checkbox" aria-checked="false" data-key="office.chk.campaign.dalbit">
+            <span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.6l4.4 4.4L19 7.4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="ct"><b>달빛운세 — 스타일씨(172485) 리뷰 제출<em class="due" data-due="2026-12-25">D-4</em></b><small>블로그 12/23 04:00 예약(224519103936) · 12/23 09:00 공개 확인 후 제출 · 지각 불허</small></span>
+          </button></li>
+          <li><button type="button" class="chk" role="checkbox" aria-checked="false" data-key="office.chk.campaign.sento">
+            <span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.6l4.4 4.4L19 7.4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="ct"><b>센토 디퓨저 — 결제 시각 확인 → 재제출 또는 채널톡<em class="due" data-due="2026-12-28">D-7</em></b><small>쿠팡 주문번호 비공개 · 구매일 12/8 오전 7~10시면 주문내역·찜 캡처 2장으로 재제출, 아니면 리뷰 지우기 전 채널톡 문의</small></span>
+          </button></li>
+          <li><button type="button" class="chk" role="checkbox" aria-checked="false" data-key="office.chk.campaign.meokburim">
+            <span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.6l4.4 4.4L19 7.4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="ct"><b>먹부림석갈비 — 전화 예약 (010-****-****)<em class="due" data-due="2026-12-30">D-9</em></b><small>평택 · 2~3일 전 미리 문의(당일 예약 불가) · 사진 15장↑(동영상 포함)·1,000자↑·키워드 5종</small></span>
+          </button></li>
+          <li><button type="button" class="chk" role="checkbox" aria-checked="false" data-key="office.chk.campaign.altoran">
+            <span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.6l4.4 4.4L19 7.4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="ct"><b>알토란한정식 — 전화 예약 (010-****-****)<em class="due" data-due="2026-12-30">D-9</em></b><small>천안 봉명동 · 주말 불가(평일만) · 산수화정식 2인 · 사진 15장↑·1,000자↑·키워드 5종</small></span>
+          </button></li>
+        </ul>
+
+        <h3 class="sec">이번 주 발표·지급</h3>
+        <ul class="dots">
+          <li><b>12/23(수) 스타일씨</b> — 사노셀 17,900C 지급 예정 · 엣지나인 세탁세제 발표</li>
+          <li><b>12/24(목)·12/28(일) 클라우드리뷰</b> — 0원 3건(눈찜질팩·청도미나리·프로폴리스) 발표</li>
+          <li><b>12/30(수) 마감</b> — 메이드뷰티 (방문·영수증·블로그·클립·강남맛집 등록 완료, 여유)</li>
+          <li>스타일씨 캐시 56C · 선정(미작성) 2건 (달빛운세·DT당톡스피치) · 사노셀은 12/17 구매평 등록 완료</li>
+        </ul>
+
+        <h3 class="sec">체험단실 메모</h3>
+        <textarea class="note" data-note-key="office.note.campaign" aria-label="체험단실 메모" rows="4" placeholder="예약한 시간, 방문 후기 포인트, 문의한 내용…"></textarea>
+
+        <h3 class="sec">한마디 부탁하기</h3>
+        <a class="ask" href="prompt:채이의 1인 오피스 체험단실에서 오늘 먼저 해야 할 체험단 미션을 알려 줘">
+          <span>채이의 1인 오피스 체험단실에서 오늘 먼저 해야 할 체험단 미션을 알려 줘</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="ask" href="prompt:채이의 1인 오피스 체험단실에 다음 주 체험단 발표 일정을 정리해 줘">
+          <span>채이의 1인 오피스 체험단실에 다음 주 체험단 발표 일정을 정리해 줘</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </article>
+
+      <!-- ───────────────────────── 🌿 빛카소 상담실 ───────────────────────── -->
+      <article class="panel" data-panel="bitcaso" id="panel-bitcaso" aria-labelledby="h-bitcaso" hidden>
+        <header class="pHead">
+          <span class="pEmoji" aria-hidden="true">🌿</span>
+          <div class="pHeadTxt">
+            <h2 id="h-bitcaso">빛카소 상담실</h2>
+            <p class="pSub">유료 1:1 상담 — 크몽 · 그로블 · 숨고</p>
+          </div>
+          <span class="pStat"><b data-pcount="bitcaso">0</b> / <span data-ptotal="bitcaso">0</span></span>
+        </header>
+
+        <h3 class="sec">유료 1:1 상담 현황 <small>12/21 12:02 기준</small></h3>
+        <div class="mini">
+          <h4>크몽 <span class="pill ok">판매 중</span> <span class="pill">#883394</span></h4>
+          <p><b>「마음과 진로를 다시 설계하는 1:1 상담」</b> — <b>2026-12-21 12:02 승인 완료</b> · 심리상담 &gt; 고민 상담</p>
+          <p><b>STANDARD 10,000원</b>(예약금 · 잔금 29,000원 크몽 내 결제) · <b>DELUXE 39,000원</b> · <b>PREMIUM 69,000원</b>(2회기)</p>
+        </div>
+        <div class="mini">
+          <h4>그로블 <span class="pill ok">판매 중</span></h4>
+          <p><b>JAJRkR</b> · 예약금 10,000원 · Zoom/전화 60분 + 1페이지 설계 노트 39,000원 · 1기 후기모집 60분 보증금 10,000원(3자리 중 1건 결제) · 무료 에세이 R5aPzG(0원)</p>
+        </div>
+        <div class="mini">
+          <h4>숨고 <span class="pill">활동명 빛카소</span></h4>
+          <p>취업/직무 &gt; 커리어 컨설팅 · 완성도 65% · 60분 39,000원 · 예약금 1만 원. 12/16 요청 2건은 패스</p>
+        </div>
+        <div class="mini">
+          <h4>첫 리뷰 ★5 <span class="pill ok">12/18</span></h4>
+          <p>"이거 보고 진짜 가게에서 울었어 ㅠ" — 첫 유료 상담 리뷰. 그로블 ★5 리뷰(내담자 A 님, 12/13)</p>
+          <p>기본: 60분 39,000원 · 예약금 10,000원 · Zoom/전화만 · 2회기부터 계좌이체 · 상담 후 3일 이내 1페이지 설계 노트 · 하소연 유튜브 고정 댓글에 상담 링크</p>
+        </div>
+
+        <h3 class="sec">상담 체크리스트</h3>
+        <ul class="checks">
+          <li><button type="button" class="chk" role="checkbox" aria-checked="false" data-key="office.chk.bitcaso.threads">
+            <span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.6l4.4 4.4L19 7.4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="ct"><b>빛카소 12/21 스레드 10편 폰에서 예약</b><small>전날 19:27 폰 복붙 카드로 전달 · @lightcasso 원격 로그인 차단 중</small></span>
+          </button></li>
+          <li><button type="button" class="chk" role="checkbox" aria-checked="false" data-key="office.chk.bitcaso.client1">
+            <span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.6l4.4 4.4L19 7.4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="ct"><b>내담자 A 님 회신 확인</b><small>2회기 일정 · 보증금 1만 원 환급/2회기 29,000원 차감 · 익명 후기 (12/17 회신)</small></span>
+          </button></li>
+          <li><button type="button" class="chk" role="checkbox" aria-checked="false" data-key="office.chk.bitcaso.kmong">
+            <span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.6l4.4 4.4L19 7.4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="ct"><b>크몽 #883394 승인 완료 — 특징 박스·프로필 소개글(217자) 다듬기</b><small>12/21 12:02 알림톡 승인 · 판매 중 · STANDARD 10,000원(잔금 29,000원 크몽 내 결제) · DELUXE 39,000원 · PREMIUM 69,000원(2회기)</small></span>
+          </button></li>
+          <li><button type="button" class="chk" role="checkbox" aria-checked="false" data-key="office.chk.bitcaso.review">
+            <span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.6l4.4 4.4L19 7.4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="ct"><b>1기 후기 모집 남은 자리 2명 확인·홍보</b><small>선착순 3명 · 보증금 10,000원(익명 후기 시 전액 환급) · Zoom/전화 60분</small></span>
+          </button></li>
+          <li><button type="button" class="chk" role="checkbox" aria-checked="false" data-key="office.chk.bitcaso.client2">
+            <span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.6l4.4 4.4L19 7.4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="ct"><b>내담자 B 님 60분 예약금 10,000원 일정 조율</b><small>후기 제출 · 멘션 승인</small></span>
+          </button></li>
+        </ul>
+
+        <h3 class="sec">빛카소 상담실 메모</h3>
+        <textarea class="note" data-note-key="office.note.bitcaso" aria-label="빛카소 상담실 메모" rows="4" placeholder="상담 문의, 일정 조율, 크몽·그로블에 올릴 문구…"></textarea>
+
+        <h3 class="sec">한마디 부탁하기</h3>
+        <a class="ask" href="prompt:채이의 1인 오피스 빛카소 상담실에서 크몽 상품 소개글과 프로필을 다듬어 줘">
+          <span>채이의 1인 오피스 빛카소 상담실에서 크몽 상품 소개글과 프로필을 다듬어 줘</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="ask" href="prompt:채이의 1인 오피스 빛카소 상담실에서 기다리는 일을 정리해 줘">
+          <span>채이의 1인 오피스 빛카소 상담실에서 기다리는 일을 정리해 줘</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </article>
+
+      <!-- ───────────────────────── 🪑 문토 공부방실 ───────────────────────── -->
+      <article class="panel" data-panel="munto" id="panel-munto" aria-labelledby="h-munto" hidden>
+        <header class="pHead">
+          <span class="pEmoji" aria-hidden="true">🪑</span>
+          <div class="pHeadTxt">
+            <h2 id="h-munto">문토 공부방실</h2>
+            <p class="pSub">[온라인.2주] 감독형 온라인 공부방 · 주 7회 인증</p>
+          </div>
+          <span class="pStat"><b data-pcount="munto">0</b> / <span data-ptotal="munto">0</span></span>
+        </header>
+
+        <h3 class="sec">문토 2주 온라인 공부방 <small>12/20 개설</small></h3>
+        <div class="mini">
+          <h4>「[온라인.2주] 감독형 온라인 공부방」 <span class="pill ok">모집 중</span></h4>
+          <p>호스트 <b>세심한코코아</b> · 참가비 <b>20,000원</b> · 정원 <b>10명</b> · <b>주 7회 인증</b> · 문토 수수료 20%(종료 다음 주 수요일 80% 정산)</p>
+          <p>주소 · <b>munto.kr/ko/detail-challenge?id=27688</b></p>
+          <p>모집 글 · <b>12/20 13:18 @goggamchae2</b> (본문 + 첫 댓글에 문토 링크) · 문토 글은 <b>채이 계정에만</b> (빛카소 계정에는 올리지 않기)</p>
+        </div>
+
+        <h3 class="sec">입장 질문지 5문항 <small>들어오면 먼저 주는 질문</small></h3>
+        <ol class="qlist">
+          <li>닉네임 / 준비 중인 시험·공부 목표</li>
+          <li>이번 2주 동안 꼭 끝내고 싶은 1순위 목표</li>
+          <li>하루 최소 공부 목표 시간과 주로 공부하는 시간대</li>
+          <li>혼자 공부할 때 가장 자주 무너지는 순간</li>
+          <li>방장이 특히 챙겨 줬으면 하는 부분</li>
+        </ol>
+        <p class="lead">답변이 모이면 출석·목표 관리표로 정리해서 드려요. 수강생 피드백을 받아 운영을 개선합니다.</p>
+
+        <h3 class="sec">공부방 운영 체크리스트</h3>
+        <ul class="checks">
+          <li><button type="button" class="chk" role="checkbox" aria-checked="false" data-key="office.chk.munto.questions">
+            <span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.6l4.4 4.4L19 7.4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="ct"><b>신청자 입장 질문지 5문항 답변 확인</b><small>모집 글 12/20 13:18 @goggamchae2 · 12/21 08:10 스레드 첫 댓글 · 인스타 캡션 · 유튜브 고정 댓글에 링크 연결</small></span>
+          </button></li>
+          <li><button type="button" class="chk" role="checkbox" aria-checked="false" data-key="office.chk.munto.table">
+            <span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.6l4.4 4.4L19 7.4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="ct"><b>답변을 출석·목표 관리표로 정리</b><small>닉네임 · 1순위 목표 · 하루 목표 시간 · 무너지는 순간 · 챙겨 줄 부분</small></span>
+          </button></li>
+          <li><button type="button" class="chk" role="checkbox" aria-checked="false" data-key="office.chk.munto.checkin">
+            <span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.6l4.4 4.4L19 7.4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="ct"><b>오늘 인증(주 7회) 확인 · 수강생 피드백 받기</b><small>빛카소 계정에는 문토 글을 올리지 않고 채이 계정에만 · 피드백은 운영 개선에 반영</small></span>
+          </button></li>
+          <li><button type="button" class="chk" role="checkbox" aria-checked="false" data-key="office.chk.munto.promo">
+            <span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.6l4.4 4.4L19 7.4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="ct"><b>공부방 홍보 링크 3곳 점검</b><small>12/21 08:10 스레드 첫 댓글 · 인스타 캡션 · 유튜브 설명란·고정 댓글 · 20:30 쿠우쿠우 첫 댓글은 06:00 클립 URL 확인 후</small></span>
+          </button></li>
+        </ul>
+
+        <h3 class="sec">문토 공부방실 메모</h3>
+        <textarea class="note" data-note-key="office.note.munto" aria-label="문토 공부방실 메모" rows="4" placeholder="수강생 답변, 공지 문구, 인증 확인…"></textarea>
+
+        <h3 class="sec">한마디 부탁하기</h3>
+        <a class="ask" href="prompt:채이의 1인 오피스 문토 공부방실에서 문토 공부방 공지 문구 써 줘">
+          <span>채이의 1인 오피스 문토 공부방실에서 문토 공부방 공지 문구 써 줘</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="ask" href="prompt:채이의 1인 오피스 문토 공부방실에서 입장 질문지 답변을 출석표로 정리해 줘">
+          <span>채이의 1인 오피스 문토 공부방실에서 입장 질문지 답변을 출석표로 정리해 줘</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </article>
+
+      <!-- ───────────────────────── 📚 공부·취업실 ───────────────────────── -->
+      <article class="panel" data-panel="study" id="panel-study" aria-labelledby="h-study" hidden>
+        <header class="pHead">
+          <span class="pEmoji" aria-hidden="true">📚</span>
+          <div class="pHeadTxt">
+            <h2 id="h-study">공부·취업실</h2>
+            <p class="pSub">사복 1급 · 학원 · AT · 아동시설 입사지원</p>
+          </div>
+          <span class="pStat"><b data-pcount="study">0</b> / <span data-ptotal="study">0</span></span>
+        </header>
+
+        <h3 class="sec">오늘 체크리스트</h3>
+        <ul class="checks">
+          <li><button type="button" class="chk" role="checkbox" aria-checked="false" data-key="office.chk.study.call1">
+            <span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.6l4.4 4.4L19 7.4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="ct"><b>09:10 대한법률구조공단 132 전화</b><small>서울서부지법 소송(사건번호 비공개 · 청구액 비공개) 진행 상태 · 12/15 보낸 문의 메일 확인 · 사기죄 고소 가능 여부</small></span>
+          </button></li>
+          <li><button type="button" class="chk" role="checkbox" aria-checked="false" data-key="office.chk.study.call2">
+            <span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.6l4.4 4.4L19 7.4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="ct"><b>09:30 성육보육원 전화 (기관 번호 비공개)</b><small>12/20 보낸 입사지원서 접수 확인 (생활지도원 · 육아휴직 대체 · 이메일 접수 후 전화, 인사 번호 비공개)</small></span>
+          </button></li>
+          <li><button type="button" class="chk" role="checkbox" aria-checked="false" data-key="office.chk.study.school">
+            <span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.6l4.4 4.4L19 7.4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="ct"><b>학원 등원 — 09:20~14:10</b><small>서정동 한국아파트경리·세무회계학원 · 컴활 2급·ITQ · 점심시간 없음</small></span>
+          </button></li>
+          <li><button type="button" class="chk" role="checkbox" aria-checked="false" data-key="office.chk.study.day1">
+            <span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.6l4.4 4.4L19 7.4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="ct"><b>사복 1급 Day 1 — 2단 필기 노트로 25~30분</b><small>오늘부터 하루 25~30분 · 1주차 데일리 워크북(12/21~25 · Day 1~5 · 기출 30문항)</small></span>
+          </button></li>
+          <li><button type="button" class="chk" role="checkbox" aria-checked="false" data-key="office.chk.study.mail">
+            <span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.6l4.4 4.4L19 7.4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="ct"><b>메일함 확인 — 성육·정금등대 회신</b><small>성육보육원 uid 10311 · 정금등대 uid 10312 (12/20 13:55 발송) · 평택시아동보호전문기관 회신 대기</small></span>
+          </button></li>
+          <li><button type="button" class="chk" role="checkbox" aria-checked="false" data-key="office.chk.study.bukbu">
+            <span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.6l4.4 4.4L19 7.4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="ct"><b>평택북부장애인복지관 장애청소년지원사업 — 지원 여부 정하기<em class="due" data-due="2026-12-22">D-1</em></b><small>12/22(화) 18:00 마감 · 아직 지원 전 — 넣을지 정하면 지원서를 만들어요</small></span>
+          </button></li>
+        </ul>
+
+        <h3 class="sec">사회복지사 1급 <small>2027-01-16(토) 09:00 · 수원공업고등학교 본관 · 수험번호 비공개</small></h3>
+        <p class="lead">목표 <b>200문제 중 120개↑(60점대)</b> · 개념정리편 25쪽 · 기출문제집 52쪽(제24회 80문항) · 환불 마감 12/27<br>오늘 진도: <b data-exam-dday="2027-01-16">D-26</b></p>
+        <div class="days">
+          <button type="button" class="day" data-key="office.day.study.1" data-day-date="2026-12-21" aria-pressed="false"><span class="dn">Day 1</span><small>12/21</small></button>
+          <button type="button" class="day" data-key="office.day.study.2" data-day-date="2026-12-22" aria-pressed="false"><span class="dn">Day 2</span><small>12/22</small></button>
+          <button type="button" class="day" data-key="office.day.study.3" data-day-date="2026-12-23" aria-pressed="false"><span class="dn">Day 3</span><small>12/23</small></button>
+          <button type="button" class="day" data-key="office.day.study.4" data-day-date="2026-12-24" aria-pressed="false"><span class="dn">Day 4</span><small>12/24</small></button>
+          <button type="button" class="day" data-key="office.day.study.5" data-day-date="2026-12-25" aria-pressed="false"><span class="dn">Day 5</span><small>12/25</small></button>
+          <button type="button" class="day" data-key="office.day.study.6" data-day-date="2026-12-26" aria-pressed="false"><span class="dn">Day 6</span><small>12/26</small></button>
+          <button type="button" class="day" data-key="office.day.study.7" data-day-date="2026-12-27" aria-pressed="false"><span class="dn">Day 7</span><small>12/27</small></button>
+          <button type="button" class="day" data-key="office.day.study.8" data-day-date="2026-12-28" aria-pressed="false"><span class="dn">Day 8</span><small>12/28</small></button>
+          <button type="button" class="day" data-key="office.day.study.9" data-day-date="2026-12-29" aria-pressed="false"><span class="dn">Day 9</span><small>12/29</small></button>
+          <button type="button" class="day" data-key="office.day.study.10" data-day-date="2026-12-30" aria-pressed="false"><span class="dn">Day 10</span><small>12/30</small></button>
+          <button type="button" class="day" data-key="office.day.study.11" data-day-date="2026-12-31" aria-pressed="false"><span class="dn">Day 11</span><small>12/31</small></button>
+          <button type="button" class="day" data-key="office.day.study.12" data-day-date="2027-01-01" aria-pressed="false"><span class="dn">Day 12</span><small>1/1</small></button>
+          <button type="button" class="day" data-key="office.day.study.13" data-day-date="2027-01-02" aria-pressed="false"><span class="dn">Day 13</span><small>1/2</small></button>
+          <button type="button" class="day" data-key="office.day.study.14" data-day-date="2027-01-03" aria-pressed="false"><span class="dn">Day 14</span><small>1/3</small></button>
+          <button type="button" class="day" data-key="office.day.study.15" data-day-date="2027-01-04" aria-pressed="false"><span class="dn">Day 15</span><small>1/4</small></button>
+          <button type="button" class="day" data-key="office.day.study.16" data-day-date="2027-01-05" aria-pressed="false"><span class="dn">Day 16</span><small>1/5</small></button>
+          <button type="button" class="day" data-key="office.day.study.17" data-day-date="2027-01-06" aria-pressed="false"><span class="dn">Day 17</span><small>1/6</small></button>
+          <button type="button" class="day" data-key="office.day.study.18" data-day-date="2027-01-07" aria-pressed="false"><span class="dn">Day 18</span><small>1/7</small></button>
+          <button type="button" class="day" data-key="office.day.study.19" data-day-date="2027-01-08" aria-pressed="false"><span class="dn">Day 19</span><small>1/8</small></button>
+          <button type="button" class="day" data-key="office.day.study.20" data-day-date="2027-01-09" aria-pressed="false"><span class="dn">Day 20</span><small>1/9</small></button>
+          <button type="button" class="day" data-key="office.day.study.21" data-day-date="2027-01-10" aria-pressed="false"><span class="dn">Day 21</span><small>1/10</small></button>
+          <button type="button" class="day" data-key="office.day.study.22" data-day-date="2027-01-11" aria-pressed="false"><span class="dn">Day 22</span><small>1/11</small></button>
+          <button type="button" class="day" data-key="office.day.study.23" data-day-date="2027-01-12" aria-pressed="false"><span class="dn">Day 23</span><small>1/12</small></button>
+          <button type="button" class="day" data-key="office.day.study.24" data-day-date="2027-01-13" aria-pressed="false"><span class="dn">Day 24</span><small>1/13</small></button>
+          <button type="button" class="day" data-key="office.day.study.25" data-day-date="2027-01-14" aria-pressed="false"><span class="dn">Day 25</span><small>1/14</small></button>
+          <button type="button" class="day" data-key="office.day.study.26" data-day-date="2027-01-15" aria-pressed="false"><span class="dn">Day 26</span><small>1/15</small></button>
+        </div>
+
+        <h3 class="sec">컴활 2급 · ITQ 학원</h3>
+        <ul class="dots">
+          <li><b>12/14~2027-01-15</b> 월~금 09:20~14:10 · 평택 서정동 한국아파트경리·세무회계학원 · 22일 110시간 · 조현진 강사 · 휴강 12/25·1/1·1/6</li>
+          <li>컴활 2급: <b>2027년 1/4 접수 시작 · 1/8 첫 시험</b> (계획 1/8~10 필기 · 1/18 실기) · ITQ는 학원 과정에 포함</li>
+        </ul>
+
+        <h3 class="sec">AT 결과 <small>제95회 · 12/19 응시</small></h3>
+        <div class="mini">
+          <h4>제95회 AT 결과 발표 <span class="pill wait">12/25(금)</span></h4>
+          <p>TAT 2급 10:00~11:30 · FAT 1급 14:00~15:00 (온라인 고사장 더존) — <b>12/25(금) 결과 발표</b></p>
+        </div>
+
+        <h3 class="sec">아동시설 입사지원 <small>12/20 13:55 발송 완료</small></h3>
+        <div class="mini">
+          <h4>성육보육원 생활지도원 <span class="pill">육아휴직 대체 1년 · 3조 2교대</span></h4>
+          <p>발송 uid 10311 → 기관 메일 · 접수 확인 ☎ 번호 비공개 · 1호봉 2,281,800원 + 교대·명절휴가비(연 120%) · 이충동 버스 28분</p>
+        </div>
+        <div class="mini">
+          <h4>정금등대지역아동센터 사회복지사 <span class="pill">계약 12개월</span></h4>
+          <p>발송 uid 10312 · 2027-01-01~ · 월 262만 원 · 12:00~21:00 · 지산동 · 12/30 마감</p>
+        </div>
+        <div class="mini">
+          <h4>평택시아동보호전문기관 <span class="pill wait">회신 대기</span></h4>
+          <p>12/10 사례관리팀 계약직 지원서 발송 완료</p>
+        </div>
+        <div class="mini">
+          <h4>평택북부장애인복지관 장애청소년지원사업 <span class="pill wait">후보 · 12/22 18:00 마감</span></h4>
+          <p>아직 지원 전 — 넣을지 정하면 지원서를 만들어요</p>
+        </div>
+
+        <h3 class="sec">공부·취업실 메모</h3>
+        <textarea class="note" data-note-key="office.note.study" aria-label="공부·취업실 메모" rows="4" placeholder="전화 결과, 면접 일정, 공부 진도…"></textarea>
+
+        <h3 class="sec">한마디 부탁하기</h3>
+        <a class="ask" href="prompt:채이의 1인 오피스 공부·취업실에서 오늘 사복 1급 Day 1 분량을 알려 줘">
+          <span>채이의 1인 오피스 공부·취업실에서 오늘 사복 1급 Day 1 분량을 알려 줘</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="ask" href="prompt:채이의 1인 오피스 공부·취업실에서 아동시설 입사지원 현황을 정리해 줘">
+          <span>채이의 1인 오피스 공부·취업실에서 아동시설 입사지원 현황을 정리해 줘</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </article>
+
+      <!-- ───────────────────────── 🚀 첫길연구소 ───────────────────────── -->
+      <article class="panel" data-panel="first" id="panel-first" aria-labelledby="h-first" hidden>
+        <header class="pHead">
+          <span class="pEmoji" aria-hidden="true">🚀</span>
+          <div class="pHeadTxt">
+            <h2 id="h-first">첫길연구소</h2>
+            <p class="pSub">2027 영리 사회적기업 · 모래놀이치료실 본체</p>
+          </div>
+          <span class="pStat"><b data-pcount="first">0</b> / <span data-ptotal="first">0</span></span>
+        </header>
+
+        <h3 class="sec">2027 구상 <small>영리 · 자부담 0원</small></h3>
+        <ul class="dots">
+          <li>이름 <b>「첫길연구소」</b> · 과정 <b>「첫길 1년제 인생학교」</b> · 결과물 <b>「첫길 노트」</b></li>
+          <li>본체는 <b>모래놀이치료실 + 유료 상담(빛카소)</b>, 그 위에 20~30대 <b>4주 실전 직무 실험</b> — 비영리가 아니라 <b>영리</b>, 자부담 0원.</li>
+          <li>4주 구조: 1주 상담·검사로 후보 직무 2개 → 2~3주 협력처 연습 과제 1개 → 4주 회고 + 「나 사용 설명서」 1장 → 1년 사후 전화 창구</li>
+          <li>성과 지표: 직무 판단 변화와 이유 100% · 다음 행동 2주 내 착수 70% · 4주 유지 50% · 규격: 협력처 1곳 · 4~6명 · 참여비 0원</li>
+        </ul>
+
+        <h3 class="sec">모래놀이치료실 <small>본체</small></h3>
+        <div class="mini">
+          <h4>1칸 세팅 <span class="pill">학회 공식 연계 (주)다미아노·센서리트레인</span></h4>
+          <p>실견적 <b>최소 125만 · 표준 235만 원</b> · 진흥원 <b>기자재구입비</b>로 교구 구입 · 임차료는 지원금 20% 한도, 인테리어는 불가</p>
+          <p>학회 지원 「좋은소식」 세트는 1급 자격·50사례·교육상담가 추천서 필요(12/13 학술대회 5사례 인정 시 41/50)</p>
+        </div>
+
+        <h3 class="sec">2027 일정 <small>계약 종료일에 맞춘 예정표</small></h3>
+        <ul class="sched">
+          <li><span class="tm">05-31</span><span class="ch">계약</span><span class="ti">아동시설 계약 종료</span></li>
+          <li><span class="tm">06-01</span><span class="ch">법인</span><span class="ti">법인 설립</span></li>
+          <li><span class="tm">07-01~16</span><span class="ch">신청</span><span class="ti">경기형 예비사회적기업 2차 신청</span></li>
+          <li><span class="tm">09-01</span><span class="ch">지정</span><span class="ti">경기형 예비사회적기업 지정</span></li>
+        </ul>
+
+        <h3 class="sec">남은 결정 3가지</h3>
+        <ol class="qlist">
+          <li>첫 직종 1개 — 4주 실험의 첫 직무</li>
+          <li>협력처 1곳 — 연습 과제를 맡아 줄 곳</li>
+          <li>현직자 1명 — 1:1 멘토로 만날 사람</li>
+        </ol>
+        <p class="lead">함께 정할 것: 팀원 1명 · 지원금 <b>3,300만 vs 3,500만 원</b> · 모래놀이 1급 취득 시점 · 평택 주민등록 전입 여부 · 파일럿은 1월 시험 끝난 2027년 2~3월 권장.</p>
+
+        <h3 class="sec">첫길연구소 체크리스트</h3>
+        <ul class="checks">
+          <li><button type="button" class="chk" role="checkbox" aria-checked="false" data-key="office.chk.first.pomal">
+            <span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.6l4.4 4.4L19 7.4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="ct"><b>포말 님 회신 확인</b><small>변화 정리폼 12/20 전달 · 답장 대기 · 다시 보내지 않기(한 번만 원칙) · 서초구 조건 포함</small></span>
+          </button></li>
+          <li><button type="button" class="chk" role="checkbox" aria-checked="false" data-key="office.chk.first.gonggo">
+            <span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.6l4.4 4.4L19 7.4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="ct"><b>2027 창업 통합공고 확인 (매일 아침)</b><small>12/21 09:02 기준 미게시 · 사회적기업 창업지원은 2027년 2월 모집 예정</small></span>
+          </button></li>
+          <li><button type="button" class="chk" role="checkbox" aria-checked="false" data-key="office.chk.first.blanks">
+            <span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.6l4.4 4.4L19 7.4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="ct"><b>빈칸 3개 후보 적어 보기</b><small>첫 직종 1개 · 협력처 1곳 · 현직자 1명</small></span>
+          </button></li>
+          <li><button type="button" class="chk" role="checkbox" aria-checked="false" data-key="office.chk.first.funding">
+            <span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.6l4.4 4.4L19 7.4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="ct"><b>지원금 3,300만 vs 3,500만 원 선택 · 팀원 1명 구상</b><small>1기수 원가 5,570만 원 · 자부담 0원 · 평택 청년창업지원센터 무상입주 1순위</small></span>
+          </button></li>
+        </ul>
+
+        <h3 class="sec">첫길연구소 메모</h3>
+        <textarea class="note" data-note-key="office.note.first" aria-label="첫길연구소 메모" rows="4" placeholder="첫 직종 후보, 협력처 아이디어, 포말 님 답장 메모…"></textarea>
+
+        <h3 class="sec">한마디 부탁하기</h3>
+        <a class="ask" href="prompt:채이의 1인 오피스 첫길연구소에서 2027 첫길연구소 남은 결정을 정리해 줘">
+          <span>채이의 1인 오피스 첫길연구소에서 2027 첫길연구소 남은 결정을 정리해 줘</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="ask" href="prompt:채이의 1인 오피스 첫길연구소에서 모래놀이치료실 세팅 비용을 정리해 줘">
+          <span>채이의 1인 오피스 첫길연구소에서 모래놀이치료실 세팅 비용을 정리해 줘</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </article>
+
+    </section>
+  </div>
+
+  <p class="foot">12·21 오전 기준 데이터 · 방을 누르면 그 방이 열리고, 체크·메모는 누르는 즉시 저장돼 화면을 다시 열어도 그대로예요.</p>
+</main>
+<script>
+/* ── 채이의 1인 오피스 · 아이소메트릭 오피스 모형 (6개 방 2×3 · 인라인 SVG 빌더) ── */
+function buildOfficeMap(opt) {
+  opt = opt || {};
+  var TW = 27, TH = 16, WH = 72, WT = 0.36;
+  var examLabel = opt.examLabel || 'D-26';
+
+  // 색 — 모두 CSS 변수(라이트 팔레트). 다크 모드는 CSS 필터로 등을 낮춘다.
+  var WOOD  = ['var(--wdT)',  'var(--wdR)',  'var(--wdL)'];
+  var WOOD2 = ['var(--wdT2)', 'var(--wdR2)', 'var(--wdL2)'];
+  var SHELF = ['var(--shT)',  'var(--shR)',  'var(--shL)'];
+  var SCREEN= ['var(--scrT)', 'var(--scrR)', 'var(--scrL)'];
+  var POT   = ['var(--potT)', 'var(--potS)'];
+  var ROSE  = ['var(--roseT)','var(--roseR)','var(--roseL)'];
+  var SAGE  = ['var(--sageT)','var(--sageR)','var(--sageL)'];
+  var CUSH  = ['var(--cushT)','var(--cushR)','var(--cushL)'];
+  var BOX   = ['var(--boxT)', 'var(--boxR)', 'var(--boxL)'];
+  var BOX2  = ['var(--boxT2)','var(--boxR2)','var(--boxL2)'];
+  var PINK  = ['var(--pinkT)','var(--pinkR)','var(--pinkL)'];
+  var MUST  = ['var(--mustT)','var(--mustR)','var(--mustL)'];
+  var TBL   = ['var(--tblT)', 'var(--tblR)', 'var(--tblL)'];
+  var PAPER = ['var(--paper)','var(--paper)','var(--paper)'];
+  var PAPER2= ['var(--paper2)','var(--paper2)','var(--paper2)'];
+  var KB    = ['var(--kbT)',  'var(--kbR)',  'var(--kbL)'];
+  var BOARD = ['var(--boardFrame)','var(--boardFrame)','var(--boardFrame)'];
+
+  // 방 가구는 0..4 로컬 좌표로 그린다. OX·OY 로 방 원점(0,0 / 4,0 / 8,0 / 0,4 / 4,4 / 8,4)을 더한다.
+  var OX = 0, OY = 0;
+  function f1(n) { return Math.round(n * 10) / 10; }
+  function P(x, y, z) { z = z || 0; var ax = x + OX, ay = y + OY; return [(ax - ay) * TW, (ax + ay) * TH - z]; }
+  function pt(x, y, z) { var p = P(x, y, z); return f1(p[0]) + ' ' + f1(p[1]); }
+  function pts(list) {
+    var out = [];
+    for (var i = 0; i < list.length; i++) { var q = list[i]; out.push(pt(q[0], q[1], q[2] || 0)); }
+    return out.join(' ');
+  }
+  function pg(list, fill, extra) {
+    return '<polygon points="' + pts(list) + '" fill="' + fill + '" stroke="' + fill +
+      '" stroke-width="0.7" stroke-linejoin="round"' + (extra ? ' ' + extra : '') + '/>';
+  }
+  function ln(list, color, w, extra) {
+    return '<polyline points="' + pts(list) + '" fill="none" stroke="' + color + '" stroke-width="' + (w || 1.5) +
+      '" stroke-linecap="round" stroke-linejoin="round"' + (extra ? ' ' + extra : '') + '/>';
+  }
+  function elp(cx, cy, z, rx, ry, fill, extra) {
+    var c = P(cx, cy, z || 0);
+    return '<ellipse cx="' + f1(c[0]) + '" cy="' + f1(c[1]) + '" rx="' + rx + '" ry="' + ry + '" fill="' + fill + '"' + (extra ? ' ' + extra : '') + '/>';
+  }
+  function bx(x, y, z, w, d, h, c) {
+    return pg([[x, y + d, z + h], [x + w, y + d, z + h], [x + w, y + d, z], [x, y + d, z]], c[2]) +
+      pg([[x + w, y, z + h], [x + w, y + d, z + h], [x + w, y + d, z], [x + w, y, z]], c[1]) +
+      pg([[x, y, z + h], [x + w, y, z + h], [x + w, y + d, z + h], [x, y + d, z + h]], c[0]);
+  }
+  function cyl(cx, cy, z, r, h, c) {
+    var out = '', front = '', n = 16, i, a1, a2, x1, y1, x2, y2, quad;
+    for (i = 0; i < n; i++) {
+      a1 = i / n * Math.PI * 2; a2 = (i + 1) / n * Math.PI * 2;
+      x1 = cx + r * Math.cos(a1); y1 = cy + r * Math.sin(a1);
+      x2 = cx + r * Math.cos(a2); y2 = cy + r * Math.sin(a2);
+      quad = pg([[x1, y1, z], [x2, y2, z], [x2, y2, z + h], [x1, y1, z + h]], c[1], 'stroke-width="0.35"');
+      if ((x1 + x2 + y1 + y2) / 2 >= cx + cy) front += quad; else out += quad;
+    }
+    var top = [];
+    for (i = 0; i < 20; i++) { var a = i / 20 * Math.PI * 2; top.push([cx + r * Math.cos(a), cy + r * Math.sin(a), z + h]); }
+    return out + front + pg(top, c[0], 'stroke-width="0.6"');
+  }
+  function faceX(x, y1, y2, z1, z2, fill, extra) { return pg([[x, y1, z2], [x, y2, z2], [x, y2, z1], [x, y1, z1]], fill, extra || ''); }
+  function faceY(y, x1, x2, z1, z2, fill, extra) { return pg([[x1, y, z2], [x2, y, z2], [x2, y, z1], [x1, y, z1]], fill, extra || ''); }
+  function leaf(cx, cy, z, dx, dy, rx, ry, rot, fill) {
+    var c = P(cx, cy, z);
+    var ex = f1(c[0] + dx), ey = f1(c[1] + dy);
+    return '<ellipse cx="' + ex + '" cy="' + ey + '" rx="' + rx + '" ry="' + ry + '" fill="' + fill +
+      '" transform="rotate(' + rot + ' ' + ex + ' ' + ey + ')"/>';
+  }
+  function plant(x, y, s) {
+    s = s || 1;
+    var h = 7.5 * s, r = 0.3 * s;
+    var o = cyl(x, y, 0, r, h, POT);
+    o += leaf(x, y, h, 0, -8 * s, 9 * s, 5.6 * s, -28, 'var(--leaf1)');
+    o += leaf(x, y, h, -5 * s, -5 * s, 7 * s, 4.4 * s, -58, 'var(--leaf2)');
+    o += leaf(x, y, h, 5 * s, -4 * s, 7 * s, 4.4 * s, 32, 'var(--leaf3)');
+    o += leaf(x, y, h, 1 * s, -11 * s, 6.6 * s, 4.2 * s, 5, 'var(--leaf4)');
+    return o;
+  }
+  function cyL(cx, cy, z, r, h) { return cyl(cx, cy, z, r, h, ['var(--mugT)', 'var(--mugS)']); }
+  function topTape(x, y, z, w, d) {
+    return pg([[x + w * 0.42, y, z], [x + w * 0.58, y, z], [x + w * 0.58, y + d, z], [x + w * 0.42, y + d, z]], 'var(--tape)', 'stroke-width="0.3"');
+  }
+  function topRibbon(x, y, z, w, d) {
+    return pg([[x + w * 0.41, y, z], [x + w * 0.59, y, z], [x + w * 0.59, y + d, z], [x + w * 0.41, y + d, z]], 'var(--ribbon)', 'stroke-width="0.3"') +
+      pg([[x, y + d * 0.41, z], [x + w, y + d * 0.41, z], [x + w, y + d * 0.59, z], [x, y + d * 0.59, z]], 'var(--ribbon)', 'stroke-width="0.3"');
+  }
+  function parcel(x, y, z, w, d, h, alt) {
+    var c = alt ? BOX2 : BOX;
+    return bx(x, y, z, w, d, h, c) + topTape(x, y, z + h + 0.12, w, d) +
+      faceY(y + d + 0.02, x + w * 0.18, x + w * 0.6, z + h * 0.3, z + h * 0.62, 'var(--label)', 'stroke-width="0.2"');
+  }
+  // 4다리 책상 (상판 + 다리)
+  function desk(x, y, z, w, d, h, topCol) {
+    var lx = 0.11, ly = 0.11, legH = h - 2, out = '';
+    var legs = [
+      [x + 0.08, y + 0.08], [x + w - 0.08 - lx, y + 0.08],
+      [x + 0.08, y + d - 0.08 - ly], [x + w - 0.08 - lx, y + d - 0.08 - ly]
+    ];
+    legs.sort(function (a, b) { return (a[0] + a[1]) - (b[0] + b[1]); });
+    for (var i = 0; i < legs.length; i++) out += bx(legs[i][0], legs[i][1], z, lx, ly, legH, WOOD);
+    out += bx(x, y, z + legH, w, d, 2, topCol || WOOD);
+    return out;
+  }
+  // 책장 앞면(+x 쪽)에 책·칸 채우기
+  function booksFaceX(xf, y1, y2, z1, z2, cols) {
+    var o = faceX(xf, y1, y2, z1, z2, 'var(--shIn)', 'stroke-width="0.3"');
+    var n = Math.max(1, Math.round((y2 - y1) / 0.17));
+    var gap = (y2 - y1) / n, i, cy;
+    for (i = 0; i < n; i++) {
+      if (i % 5 === 3) continue;
+      cy = y1 + gap * i + gap * 0.12;
+      var top = z2 - (1.5 + ((i * 7) % 5) * 0.9);
+      o += faceX(xf + 0.01, cy, cy + gap * 0.78, z1 + 0.9, top, cols[(i * 3 + 1) % cols.length], 'stroke-width="0.25"');
+    }
+    return o;
+  }
+  function booksFaceY(yf, x1, x2, z1, z2, cols) {
+    var o = faceY(yf, x1, x2, z1, z2, 'var(--shIn)', 'stroke-width="0.3"');
+    var n = Math.max(1, Math.round((x2 - x1) / 0.17));
+    var gap = (x2 - x1) / n, i, cx;
+    for (i = 0; i < n; i++) {
+      if (i % 5 === 4) continue;
+      cx = x1 + gap * i + gap * 0.12;
+      var top = z2 - (1.5 + ((i * 5) % 5) * 0.9);
+      o += faceY(yf + 0.01, cx, cx + gap * 0.78, z1 + 0.9, top, cols[(i * 3) % cols.length], 'stroke-width="0.25"');
+    }
+    return o;
+  }
+  function rug(x1, y1, x2, y2, fill, line) {
+    return pg([[x1, y1], [x2, y1], [x2, y2], [x1, y2]], fill, 'stroke-width="5" opacity="0.96"') +
+      '<polygon points="' + pts([[x1 + 0.22, y1 + 0.22, 0.2], [x2 - 0.22, y1 + 0.22, 0.2], [x2 - 0.22, y2 - 0.22, 0.2], [x1 + 0.22, y2 - 0.22, 0.2]]) +
+      '" fill="none" stroke="' + line + '" stroke-width="1.3" stroke-linejoin="round"/>';
+  }
+  function frameY(y, x1, x2, z1, z2, mat) {
+    return faceY(y, x1, x2, z1, z2, 'var(--frame)', 'stroke-width="0.4"') +
+      faceY(y + 0.01, x1 + 0.07, x2 - 0.07, z1 + 1.2, z2 - 1.2, mat || 'var(--rugA2)', 'stroke-width="0.4"');
+  }
+  function frameX(x, y1, y2, z1, z2, mat) {
+    return faceX(x, y1, y2, z1, z2, 'var(--frame)', 'stroke-width="0.4"') +
+      faceX(x + 0.01, y1 + 0.07, y2 - 0.07, z1 + 1.2, z2 - 1.2, mat || 'var(--rugA2)', 'stroke-width="0.4"');
+  }
+  function windowX(x, y1, y2, z1, z2) { // x=0 벽(안쪽 면) 창
+    var o = faceX(x, y1, y2, z1, z2, 'var(--frame)', 'stroke-width="0.4"');
+    var ym = (y1 + y2) / 2, zm = (z1 + z2) / 2 + 3;
+    o += faceX(x + 0.01, y1 + 0.14, ym - 0.06, z1 + 1.5, z2 - 1.5, 'var(--sky)', 'stroke-width="0.3"');
+    o += faceX(x + 0.01, ym + 0.06, y2 - 0.14, z1 + 1.5, z2 - 1.5, 'var(--sky2)', 'stroke-width="0.3"');
+    o += faceX(x + 0.02, y1 + 0.14, y2 - 0.14, zm - 0.5, zm + 0.5, 'var(--frame)', 'stroke-width="0.2"');
+    o += faceX(x + 0.02, ym - 0.5, ym + 0.5, z1 + 1.5, z2 - 1.5, 'var(--frame)', 'stroke-width="0.2"');
+    o += faceX(x + 0.03, y1 - 0.05, y2 + 0.05, z1 - 1.6, z1, 'var(--wdT)', 'stroke-width="0.3"'); // 창틀 선반
+    return o;
+  }
+  function windowY(y, x1, x2, z1, z2) { // y=0 벽 창
+    var o = faceY(y, x1, x2, z1, z2, 'var(--frame)', 'stroke-width="0.4"');
+    var xm = (x1 + x2) / 2, zm = (z1 + z2) / 2 + 3;
+    o += faceY(y + 0.01, x1 + 0.14, xm - 0.06, z1 + 1.5, z2 - 1.5, 'var(--sky)', 'stroke-width="0.3"');
+    o += faceY(y + 0.01, xm + 0.06, x2 - 0.14, z1 + 1.5, z2 - 1.5, 'var(--sky2)', 'stroke-width="0.3"');
+    o += faceY(y + 0.02, x1 + 0.14, x2 - 0.14, zm - 0.5, zm + 0.5, 'var(--frame)', 'stroke-width="0.2"');
+    o += faceY(y + 0.02, xm - 0.5, xm + 0.5, z1 + 1.5, z2 - 1.5, 'var(--frame)', 'stroke-width="0.2"');
+    o += faceY(y + 0.03, x1 - 0.05, x2 + 0.05, z1 - 1.6, z1, 'var(--wdT)', 'stroke-width="0.3"');
+    return o;
+  }
+
+  var BOOKS = ['var(--c1)', 'var(--c2)', 'var(--c3)', 'var(--c4)', 'var(--scrR)', 'var(--roseR)', 'var(--wdT)'];
+
+  // ───────────────────────── 방 바닥 (2×3 = 6개 방, 세계 12×8 타일) ─────────────────────────
+  var FLOORS = [
+    { id: 'content',  x: 0, y: 0, a: 'var(--fa1)', b: 'var(--fa2)' },
+    { id: 'campaign', x: 4, y: 0, a: 'var(--fb1)', b: 'var(--fb2)' },
+    { id: 'bitcaso',  x: 8, y: 0, a: 'var(--fc1)', b: 'var(--fc2)' },
+    { id: 'munto',    x: 0, y: 4, a: 'var(--fm1)', b: 'var(--fm2)' },
+    { id: 'study',    x: 4, y: 4, a: 'var(--fd1)', b: 'var(--fd2)' },
+    { id: 'first',    x: 8, y: 4, a: 'var(--fn1)', b: 'var(--fn2)' }
+  ];
+  var s = '';
+
+  // 그림자 + 바닥판(모형 받침) — 12×8
+  s += '<ellipse cx="54" cy="302" rx="268" ry="56" fill="var(--mapShadow)"/>';
+  s += pg([[0, 8, 0], [12, 8, 0], [12, 8, -13], [0, 8, -13]], 'var(--slabL)');
+  s += pg([[12, 0, 0], [12, 8, 0], [12, 8, -13], [12, 0, -13]], 'var(--slabR)');
+
+  // 각 방 타일 바닥
+  var f, i, j;
+  for (f = 0; f < FLOORS.length; f++) {
+    var fl = FLOORS[f];
+    for (i = 0; i < 4; i++) for (j = 0; j < 4; j++) {
+      s += pg([[fl.x + i, fl.y + j], [fl.x + i + 1, fl.y + j], [fl.x + i + 1, fl.y + j + 1], [fl.x + i, fl.y + j + 1]],
+        ((i + j) % 2 === 0 ? fl.a : fl.b), 'stroke-width="0.4"');
+    }
+  }
+  // 방 경계선
+  for (f = 0; f < FLOORS.length; f++) {
+    var fb = FLOORS[f];
+    s += '<polygon points="' + pts([[fb.x, fb.y], [fb.x + 4, fb.y], [fb.x + 4, fb.y + 4], [fb.x, fb.y + 4]]) +
+      '" fill="none" stroke="var(--floorEdge)" stroke-width="1.4" stroke-linejoin="round" opacity="0.55"/>';
+  }
+
+  // ───────────────────────── 벽 (L자 외벽: 왼쪽 벽 x=0 · 오른쪽 벽 y=0, 두께 0.36) ─────────────────────────
+  s += pg([[0, 0, WH], [0, 8, WH], [0, 8, 0], [0, 0, 0]], 'var(--wallL)', 'stroke-width="0.4"');
+  s += pg([[0, 0, WH], [12, 0, WH], [12, 0, 0], [0, 0, 0]], 'var(--wallR)', 'stroke-width="0.4"');
+  s += pg([[-WT, -WT, WH], [0, -WT, WH], [0, 8, WH], [-WT, 8, WH]], 'var(--wallT)', 'stroke-width="0.4"');
+  s += pg([[0, -WT, WH], [12, -WT, WH], [12, 0, WH], [0, 0, WH]], 'var(--wallT)', 'stroke-width="0.4"');
+  s += pg([[-WT, 8, WH], [0, 8, WH], [0, 8, 0], [-WT, 8, 0]], 'var(--wallIn)', 'stroke-width="0.4"');
+  s += pg([[12, -WT, WH], [12, 0, WH], [12, 0, 0], [12, -WT, 0]], 'var(--wallIn)', 'stroke-width="0.4"');
+  // 걸레받이
+  s += faceX(0.02, 0, 8, 0, 4.5, 'var(--base)', 'stroke-width="0.3"');
+  s += faceY(0.02, 0, 12, 0, 4.5, 'var(--base)', 'stroke-width="0.3"');
+  // 벽 장식 — y=0 벽 (콘텐츠실 → 체험단실 → 빛카소 상담실)
+  s += frameY(0.03, 2.92, 3.38, 34, 48, 'var(--c1-soft)');   // 콘텐츠실 액자 1
+  s += frameY(0.03, 3.5, 3.9, 38, 48, 'var(--c2-soft)');     // 콘텐츠실 액자 2
+  s += frameY(0.03, 3.02, 3.3, 20, 29, 'var(--c4-soft)');    // 콘텐츠실 작은 액자
+  s += windowY(0.03, 6.55, 7.75, 22, 50);                    // 체험단실 창
+  s += windowY(0.03, 9.35, 10.95, 20, 50);                   // 빛카소 상담실 창
+  // 벽 장식 — x=0 벽 (콘텐츠실 → 문토 공부방실)
+  s += frameX(0.03, 2.95, 3.85, 18, 42, 'var(--c3-soft)');   // 콘텐츠실 왼쪽 벽 포스터
+  s += windowX(0.03, 5.35, 6.95, 16, 46);                    // 문토 공부방실 창
+
+  // ───────────────────────── 방별 가구 ─────────────────────────
+  // G = [정렬키(절대 x+y 기준), svg] → 뒤 → 앞
+  var G = [];
+  function add(key, svg) { G.push([OX + OY + key, svg]); }
+
+  /* ── 1. 🎬 콘텐츠실 (0..4, 0..4) ── */
+  OX = 0; OY = 0;
+  // 양탄자
+  add(0.01, rug(1.0, 1.25, 3.1, 3.2, 'var(--rugA)', 'var(--rugA2)'));
+  // 책장 (왼쪽 벽)
+  (function () {
+    var x = 0.1, y = 0.62, w = 0.46, d = 1.5, h = 40, o = '';
+    o += bx(x, y, 0, w, d, h, SHELF);
+    o += booksFaceX(x + w + 0.01, y + 0.1, y + d - 0.1, 4, 36, BOOKS);
+    o += faceX(x + w + 0.02, y + 0.1, y + d - 0.1, 12.2, 13.6, 'var(--wdT)', 'stroke-width="0.3"');
+    o += faceX(x + w + 0.02, y + 0.1, y + d - 0.1, 23.6, 25, 'var(--wdT)', 'stroke-width="0.3"');
+    add(x + w / 2 + y + d / 2, o);
+  })();
+  // 책상 + 모니터 + 의자
+  (function () {
+    var x = 1.5, y = 0.85, w = 1.65, d = 0.78, h = 12.5, o = '';
+    o += desk(x, y, 0, w, d, h, WOOD);
+    o += bx(x + w - 0.55, y + 0.12, 0, 0.45, d - 0.24, h - 2, WOOD);          // 서랍장
+    o += faceY(y + d - 0.11, x + w - 0.5, x + w - 0.16, 2, 4.6, 'var(--wdR)', 'stroke-width="0.3"');
+    o += faceY(y + d - 0.11, x + w - 0.5, x + w - 0.16, 5.6, 8.2, 'var(--wdR)', 'stroke-width="0.3"');
+    o += faceY(y + d - 0.11, x + w - 0.42, x + w - 0.24, 3.1, 3.5, 'var(--wdL)', 'stroke-width="0.2"');
+    o += bx(x + 0.62, y + 0.12, h, 0.14, 0.14, 2.2, SCREEN);                 // 모니터 받침
+    o += bx(x + 0.3, y + 0.2, h + 2.2, 0.86, 0.1, 12, SCREEN);               // 모니터
+    o += faceY(y + 0.31, x + 0.35, x + 1.11, h + 4, h + 12.6, 'var(--scrGlow)', 'stroke-width="0.2"');
+    o += faceY(y + 0.32, x + 0.42, x + 0.86, h + 10.6, h + 11.6, 'var(--scrR)', 'stroke-width="0.2"');
+    o += bx(x + 0.72, y + 0.52, h, 0.56, 0.22, 0.9, KB);                     // 키보드
+    o += cyL(x + 1.45, y + 0.56, h, 0.12, 2.9);                              // 머그컵
+    o += bx(x + 0.08, y + 0.32, h, 0.3, 0.4, 0.7, PAPER);                    // 노트
+    add(x + w / 2 + y + d / 2, o);
+    // 의자
+    add(2.55 + 2.2, bx(2.24, 1.98, 0, 0.16, 0.16, 6.4, SCREEN) + bx(2.22, 1.9, 6.4, 0.6, 0.6, 2.2, ROSE) + bx(2.22, 2.4, 8.6, 0.6, 0.16, 9.5, ROSE));
+  })();
+  // 화분 (왼쪽 모서리)
+  add(0.68 + 3.42, plant(0.68, 3.42, 1.0));
+  // 카메라 삼각대 + 링라이트 (앞 모서리)
+  (function () {
+    var ax = 3.42, ay = 3.08, top = 31, o = '';
+    var apex = [ax, ay, top];
+    o += ln([apex, [ax - 0.34, ay - 0.18, 0]], 'var(--pole)', 1.5);
+    o += ln([apex, [ax + 0.3, ay - 0.1, 0]], 'var(--pole)', 1.5);
+    o += ln([apex, [ax - 0.02, ay + 0.34, 0]], 'var(--pole)', 1.5);
+    var c = P(ax, ay, top);
+    o += '<circle cx="' + f1(c[0]) + '" cy="' + f1(c[1]) + '" r="13" fill="var(--glow)" opacity="0.28"/>';
+    o += '<circle cx="' + f1(c[0]) + '" cy="' + f1(c[1]) + '" r="8.2" fill="none" stroke="var(--glow)" stroke-width="2.4"/>';
+    o += '<rect x="' + f1(c[0] - 2.6) + '" y="' + f1(c[1] - 4.6) + '" width="5.2" height="9.2" rx="1.3" fill="var(--scrL)"/>';
+    add(ax + ay, o);
+  })();
+
+  /* ── 2. 🎁 체험단실 (4..8, 0..4) ── */
+  OX = 4; OY = 0;
+  add(0.02, rug(1.15, 1.55, 3.25, 3.25, 'var(--rugB)', 'var(--rugB2)'));
+  // 낮은 선반 (오른쪽 벽 아래)
+  (function () {
+    var x = 2.45, y = 0.16, w = 1.35, d = 0.42, h = 21, o = '';
+    o += bx(x, y, 0, w, d, h, SHELF);
+    o += booksFaceY(y + d + 0.01, x + 0.08, x + w - 0.08, 3, 18, ['var(--boxT)', 'var(--boxT2)', 'var(--pinkT)', 'var(--mustT)', 'var(--c2-soft)', 'var(--boxR)']);
+    add(x + w / 2 + y + d / 2, o);
+  })();
+  // 분류 책상 + 택배 상자 + 테이프
+  (function () {
+    var x = 1.5, y = 1.55, w = 1.62, d = 0.8, h = 11, o = '';
+    o += desk(x, y, 0, w, d, h, WOOD);
+    o += parcel(x + 0.1, y + 0.14, h, 0.52, 0.44, 6.2, false);
+    o += parcel(x + 0.72, y + 0.18, h, 0.46, 0.42, 4.4, true);
+    o += cyl(x + 1.35, y + 0.34, h, 0.15, 1.3, ['var(--tape)', 'var(--tape)']);
+    add(x + w / 2 + y + d / 2, o);
+  })();
+  // 쌓인 택배 (오른쪽 모서리)
+  (function () {
+    var o = '';
+    o += parcel(3.05, 0.5, 0, 0.72, 0.62, 10.5, false);
+    o += parcel(3.16, 0.56, 10.5, 0.5, 0.46, 7, true);
+    o += parcel(3.5, 1.2, 0, 0.44, 0.4, 6.4, false);
+    add(3.4 + 0.85, o);
+  })();
+  // 선물 상자 (왼쪽 모서리)
+  (function () {
+    var o = '';
+    o += bx(0.28, 3.05, 0, 0.52, 0.52, 7.2, PINK) + topRibbon(0.28, 3.05, 7.3, 0.52, 0.52);
+    o += bx(0.84, 3.25, 0, 0.4, 0.4, 5.2, MUST) + topRibbon(0.84, 3.25,5.3, 0.4, 0.4);
+    add(0.5 + 3.3, o);
+  })();
+  // 화분 (앞 모서리)
+  add(3.38 + 3.32, plant(3.38, 3.32, 0.95));
+
+  /* ── 3. 🌿 빛카소 상담실 (8..12, 0..4) ── */
+  OX = 8; OY = 0;
+  add(0.03, rug(1.15, 1.15, 3.05, 3.0, 'var(--rugC)', 'var(--rugC2)'));
+  // 소파 (왼쪽 벽)
+  (function () {
+    var x = 0.34, y = 1.35, d = 1.65, o = '';
+    o += bx(x - 0.16, y, 0, 0.22, d, 20, ROSE);              // 등받이
+    o += bx(x, y - 0.12, 0, 0.72, 0.16, 14.5, ROSE);         // 팔걸이 (뒤)
+    o += bx(x, y + d - 0.04, 0, 0.72, 0.16, 14.5, ROSE);     // 팔걸이 (앞)
+    o += bx(x, y, 0, 0.72, d, 9, ROSE);                       // 좌석
+    o += bx(x + 0.05, y + 0.14, 9, 0.62, 0.66, 2, CUSH);
+    o += bx(x + 0.05, y + 0.84, 9, 0.62, 0.66, 2, CUSH);
+    add(x + 0.36 + y + d / 2, o);
+  })();
+  // 둥근 탁자 + 머그컵 + 작은 화병
+  (function () {
+    var o = '';
+    o += cyl(1.86, 2.3, 0, 0.52, 9.6, ['var(--tblT)', 'var(--tblS)']);
+    o += cyl(1.7, 2.18, 9.6, 0.11, 2.6, ['var(--mugT)', 'var(--mugS)']);
+    o += cyl(2.1, 2.48, 9.6, 0.09, 2.2, ['var(--potT)', 'var(--potS)']);
+    o += leaf(2.1, 2.48, 11.8, 0, -4, 3.4, 2.4, -20, 'var(--leaf2)');
+    o += leaf(2.1, 2.48, 11.8, 3, -3, 3.2, 2.2, 30, 'var(--leaf3)');
+    add(1.86 + 2.3, o);
+  })();
+  // 모래놀이 상자 (오른쪽 위)
+  (function () {
+    var x = 3.02, y = 0.5, w = 0.74, d = 0.74, h = 10, o = '';
+    o += bx(x, y, 0, w, d, h, WOOD2);
+    o += pg([[x + 0.08, y + 0.08, h + 0.15], [x + w - 0.08, y + 0.08, h + 0.15], [x + w - 0.08, y + d - 0.08, h + 0.15], [x + 0.08, y + d - 0.08, h + 0.15]], 'var(--sand)', 'stroke-width="0.3"');
+    o += cyl(x + 0.25, y + 0.28, h + 0.2, 0.08, 3.4, ['var(--c1)', 'var(--c1)']);        // 작은 인형
+    o += cyl(x + 0.5, y + 0.48, h + 0.2, 0.07, 2.4, ['var(--c3)', 'var(--c3)']);
+    o += bx(x + 0.38, y + 0.2, h + 0.2, 0.14, 0.12, 2.0, SAGE);                        // 나무 블록
+    add(x + w / 2 + y + d / 2, o);
+  })();
+  // 동그란 방석 (앞 모서리)
+  add(2.95 + 3.05, cyl(2.95, 3.05, 0, 0.35, 6.6, SAGE));
+  // 화분 (왼쪽 아래 모서리)
+  add(0.55 + 3.55, plant(0.55, 3.55, 0.95));
+
+  /* ── 4. 🪑 문토 공부방실 (0..4, 4..8) ── */
+  OX = 0; OY = 4;
+  add(0.03, rug(1.1, 1.3, 3.05, 3.25, 'var(--rugE)', 'var(--rugE2)'));
+  // 책장 (왼쪽 벽)
+  (function () {
+    var x = 0.1, y = 0.62, w = 0.46, d = 1.35, h = 36, o = '';
+    o += bx(x, y, 0, w, d, h, SHELF);
+    o += booksFaceX(x + w + 0.01, y + 0.1, y + d - 0.1, 4, 32, BOOKS);
+    o += faceX(x + w + 0.02, y + 0.1, y + d - 0.1, 11.5, 12.9, 'var(--wdT)', 'stroke-width="0.3"');
+    o += faceX(x + w + 0.02, y + 0.1, y + d - 0.1, 21.5, 22.9, 'var(--wdT)', 'stroke-width="0.3"');
+    add(x + w / 2 + y + d / 2, o);
+  })();
+  // 공부 책상 + 노트 + 필통 + 스탠드 + 의자
+  (function () {
+    var x = 2.42, y = 0.5, w = 1.3, d = 0.66, h = 11.5, o = '';
+    o += desk(x, y, 0, w, d, h, WOOD2);
+    o += bx(x + 0.14, y + 0.16, h, 0.34, 0.4, 0.9, PAPER);     // 펼친 노트
+    o += bx(x + 0.5, y + 0.16, h, 0.34, 0.4, 0.9, PAPER2);
+    o += bx(x + 0.96, y + 0.2, h, 0.2, 0.22, 1.2, KB);        // 필통
+    o += ln([[x + 1.05, y + 0.12, h], [x + 1.05, y + 0.12, h + 13]], 'var(--pole)', 1.4);
+    o += ln([[x + 1.05, y + 0.12, h + 13], [x + 0.86, y + 0.12, h + 15]], 'var(--pole)', 1.4);
+    o += elp(x + 0.8, y + 0.12, h + 14.2, 4.6, 2.8, 'var(--glow)');
+    add(x + w / 2 + y + d / 2, o);
+    add(2.82 + 1.72, cyl(2.82, 1.72, 0, 0.27, 6.4, ROSE));
+  })();
+  // 바닥 방석 + 책 더미 + 화분
+  add(1.5 + 2.35, cyl(1.5, 2.35, 0, 0.36, 6.6, SAGE));
+  (function () {
+    var o = '';
+    o += bx(3.1, 2.75, 0, 0.5, 0.4, 2.3, ['var(--c1-soft)', 'var(--c1)', 'var(--c1)']);
+    o += bx(3.15, 2.79, 2.3, 0.42, 0.34, 2.1, ['var(--c2-soft)', 'var(--c2)', 'var(--c2)']);
+    o += bx(3.2, 2.83, 4.4, 0.34, 0.28, 1.9, ['var(--c4-soft)', 'var(--c4)', 'var(--c4)']);
+    add(3.35 + 2.95, o);
+  })();
+  add(0.55 + 3.55, plant(0.55, 3.55, 0.95));
+
+  /* ── 5. 📚 공부·취업실 (4..8, 4..8) ── */
+  OX = 4; OY = 4;
+  add(0.04, rug(1.1, 1.5, 2.85, 3.0, 'var(--rugD)', 'var(--rugD2)'));
+  // 책장 1 (오른쪽 가장자리, y축 면에 책)
+  (function () {
+    var x = 3.56, y = 0.66, w = 0.38, d = 1.66, h = 38, o = '';
+    o += bx(x, y, 0, w, d, h, SHELF);
+    o += booksFaceX(x + w + 0.01, y + 0.06, y + d - 0.06, 4, 34, BOOKS);
+    o += faceX(x + w + 0.02, y + 0.06, y + d - 0.06, 12, 13.4, 'var(--wdT)', 'stroke-width="0.3"');
+    o += faceX(x + w + 0.02, y + 0.06, y + d - 0.06, 23, 24.4, 'var(--wdT)', 'stroke-width="0.3"');
+    add(x + w / 2 + y + d / 2, o);
+  })();
+  // 책장 2 (위쪽 모서리, y축 따라)
+  (function () {
+    var x = 1.25, y = 0.32, w = 1.42, d = 0.42, h = 30, o = '';
+    o += bx(x, y, 0, w, d, h, SHELF);
+    o += booksFaceY(y + d + 0.01, x + 0.08, x + w - 0.08, 4, 27, BOOKS);
+    o += faceY(y + d + 0.02, x + 0.08, x + w - 0.08, 15, 16.4, 'var(--wdT)', 'stroke-width="0.3"');
+    add(x + w / 2 + y + d / 2, o);
+  })();
+  // 사복 1급 D-day 화이트보드 (왼쪽 가운데)
+  (function () {
+    var x = 0.14, y = 2.4, w = 1.44, d = 0.14, z0 = 9, z1 = 34, o = '';
+    o += bx(x + 0.12, y + 0.02, 0, 0.1, 0.1, z0, SHELF);
+    o += bx(x + w - 0.22, y + 0.02, 0, 0.1, 0.1, z0, SHELF);
+    o += bx(x, y, z0, w, d, z1 - z0, BOARD);
+    o += faceY(y + d + 0.01, x + 0.08, x + w - 0.08, z0 + 1.4, z1 - 1.4, 'var(--board)', 'stroke-width="0.3"');
+    // 기울인 글자: +x 방향(0.86, 0.51) · 세로는 화면 세로
+    var o0 = P(x + 0.16, y + d + 0.03, z1 - 2.6);
+    var tx = f1(o0[0]), ty = f1(o0[1]);
+    o += '<text transform="matrix(0.86 0.51 0 1 ' + tx + ' ' + ty + ')" font-family="Jua, Pretendard, sans-serif" font-size="8.4" fill="var(--c4)">사복 1급</text>';
+    o += '<text transform="matrix(0.86 0.51 0 1 ' + tx + ' ' + (ty + 14) + ')" font-family="Jua, Pretendard, sans-serif" font-size="13.5" fill="var(--c1)">' + examLabel + '</text>';
+    o += faceX(x + w + 0.01, y + 0.02, y + d - 0.02, z0 + 1.5, z0 + 2.1, 'var(--mustR)', 'stroke-width="0.2"'); // 분필 받침대
+    add(x + w / 2 + y + d / 2, o);
+  })();
+  // 공부 책상 + 책 + 스탠드 + 의자
+  (function () {
+    var x = 1.4, y = 1.62, w = 1.36, d = 0.68, h = 11.5, o = '';
+    o += desk(x, y, 0, w, d, h, WOOD);
+    o += bx(x + 0.12, y + 0.14, h, 0.4, 0.42, 0.9, PAPER);
+    o += bx(x + 0.56, y + 0.16, h, 0.34, 0.4, 1.2, PAPER2);
+    o += bx(x + 0.98, y + 0.2, h, 0.2, 0.24, 1.3, KB);
+    o += ln([[x + 1.12, y + 0.14, h], [x + 1.12, y + 0.14, h + 13]], 'var(--pole)', 1.4);
+    o += ln([[x + 1.12, y + 0.14, h + 13], [x + 0.92, y + 0.14, h + 15]], 'var(--pole)', 1.4);
+    o += elp(x + 0.86, y + 0.14, h + 14.4, 4.8, 2.9, 'var(--glow)');
+    add(x + w / 2 + y + d / 2, o);
+    add(2.4 + 2.55, cyl(2.4, 2.55, 0, 0.28, 6.6, ROSE));
+  })();
+  // 바닥 책 더미 (왼쪽 아래 모서리)
+  (function () {
+    var o = '';
+    o += bx(0.95, 3.55, 0, 0.55, 0.42, 2.4, ['var(--c1-soft)', 'var(--c1)', 'var(--c1)']);
+    o += bx(1.01, 3.59, 2.4, 0.46, 0.36, 2.2, ['var(--c2-soft)', 'var(--c2)', 'var(--c2)']);
+    o += bx(1.07, 3.63, 4.6, 0.38, 0.3, 2.0, ['var(--c4-soft)', 'var(--c4)', 'var(--c4)']);
+    add(1.25 + 3.74, o);
+  })();
+  // 화분 (왼쪽 아래 모서리)
+  add(0.35 + 3.75, plant(0.35, 3.75, 0.95));
+
+  /* ── 6. 🚀 첫길연구소 (8..12, 4..8) ── */
+  OX = 8; OY = 4;
+  add(0.05, rug(1.05, 1.35, 3.1, 3.3, 'var(--rugF)', 'var(--rugF2)'));
+  // 책장 (오른쪽 가장자리)
+  (function () {
+    var x = 3.56, y = 0.7, w = 0.38, d = 1.5, h = 32, o = '';
+    o += bx(x, y, 0, w, d, h, SHELF);
+    o += booksFaceX(x + w + 0.01, y + 0.06, y + d - 0.06, 4, 29, BOOKS);
+    o += faceX(x + w + 0.02, y + 0.06, y + d - 0.06, 11, 12.4, 'var(--wdT)', 'stroke-width="0.3"');
+    o += faceX(x + w + 0.02, y + 0.06, y + d - 0.06, 21, 22.4, 'var(--wdT)', 'stroke-width="0.3"');
+    add(x + w / 2 + y + d / 2, o);
+  })();
+  // 기획 책상 + 펼친 도면 + 룰링 도면 + 머그컵 + 스탠드 + 의자
+  (function () {
+    var x = 1.5, y = 0.9, w = 1.7, d = 0.78, h = 12.5, o = '';
+    o += desk(x, y, 0, w, d, h, WOOD);
+    o += bx(x + 0.12, y + 0.16, h, 0.62, 0.48, 0.8, PAPER);                  // 펼친 도면
+    o += bx(x + 0.82, y + 0.18, h, 0.5, 0.46, 0.9, PAPER2);
+    o += cyl(x + 1.36, y + 0.28, h, 0.1, 1.4, ['var(--paper)', 'var(--paper2)']); // 룰링된 도면
+    o += cyL(x + 1.02, y + 0.56, h, 0.11, 2.6);                              // 머그컵
+    o += ln([[x + 1.52, y + 0.12, h], [x + 1.52, y + 0.12, h + 13]], 'var(--pole)', 1.4);
+    o += ln([[x + 1.52, y + 0.12, h + 13], [x + 1.32, y + 0.12, h + 15]], 'var(--pole)', 1.4);
+    o += elp(x + 1.26, y + 0.12, h + 14.2, 4.6, 2.8, 'var(--glow)');
+    add(x + w / 2 + y + d / 2, o);
+    add(2.42 + 2.1, bx(2.32, 1.86, 0, 0.16, 0.16, 6.4, SCREEN) + bx(2.3, 1.78, 6.4, 0.6, 0.6, 2.2, SAGE) + bx(2.3, 2.28, 8.6, 0.6, 0.16, 9.5, SAGE));
+  })();
+  // 입간판 화이트보드 — 「첫길연구소」
+  (function () {
+    var x = 0.3, y = 2.55, w = 1.5, d = 0.12, z0 = 8, z1 = 31, o = '';
+    o += bx(x + 0.12, y + 0.02, 0, 0.09, 0.09, z0, SHELF);
+    o += bx(x + w - 0.21, y + 0.02, 0, 0.09, 0.09, z0, SHELF);
+    o += bx(x, y, z0, w, d, z1 - z0, BOARD);
+    o += faceY(y + d + 0.01, x + 0.07, x + w - 0.07, z0 + 1.2, z1 - 1.2, 'var(--board)', 'stroke-width="0.3"');
+    var o0 = P(x + 0.12, y + d + 0.03, z1 - 2.0);
+    var tx = f1(o0[0]), ty = f1(o0[1]);
+    o += '<text transform="matrix(0.86 0.51 0 1 ' + tx + ' ' + ty + ')" font-family="Jua, Pretendard, sans-serif" font-size="7.6" fill="var(--c6)">첫길연구소</text>';
+    o += '<text transform="matrix(0.86 0.51 0 1 ' + tx + ' ' + (ty + 11) + ')" font-family="Jua, Pretendard, sans-serif" font-size="7" fill="var(--c4)">2027</text>';
+    o += faceX(x + w + 0.01, y + 0.02, y + d - 0.02, z0 + 1.4, z0 + 2.0, 'var(--mustR)', 'stroke-width="0.2"');
+    add(x + w / 2 + y + d / 2, o);
+  })();
+  // 모래놀이 미니 트레이 (오른쪽 아래)
+  (function () {
+    var x = 3.0, y = 2.92, w = 0.66, d = 0.66, h = 9.5, o = '';
+    o += bx(x, y, 0, w, d, h, WOOD2);
+    o += pg([[x + 0.07, y + 0.07, h + 0.15], [x + w - 0.07, y + 0.07, h + 0.15], [x + w - 0.07, y + d - 0.07, h + 0.15], [x + 0.07, y + d - 0.07, h + 0.15]], 'var(--sand)', 'stroke-width="0.3"');
+    o += cyl(x + 0.22, y + 0.26, h + 0.2, 0.07, 3.0, ['var(--c6)', 'var(--c6)']);
+    o += bx(x + 0.4, y + 0.34, h + 0.2, 0.13, 0.11, 1.8, SAGE);
+    add(x + w / 2 + y + d / 2, o);
+  })();
+  // 화분 (앞 모서리)
+  add(0.5 + 3.6, plant(0.5, 3.6, 0.95));
+  OX = 0; OY = 0;
+
+  // 깊이 정렬 후 합치기 (뒤 → 앞)
+  G.sort(function (a, b) { return a[0] - b[0]; });
+  for (i = 0; i < G.length; i++) s += G[i][1];
+
+  return s;
+}
+
+/* 채이의 1인 오피스 — 화면 동작 (방 전환 · 체크 · 메모 · D-day) */
+(function () {
+  'use strict';
+  var ROOM_IDS = ['content', 'campaign', 'bitcaso', 'munto', 'study', 'first'];
+  var EXAM_ISO = '2027-01-16';
+
+  function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+  function ssGet(k) { try { return window.sessionStorage.getItem(k); } catch (e) { return null; } }
+  function ssSet(k, v) { try { window.sessionStorage.setItem(k, v); } catch (e) {} }
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function isoOf(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function today0() { var t = new Date(); t.setHours(0, 0, 0, 0); return t; }
+  function daysFromToday(iso) {
+    var p = String(iso).split('-');
+    var g = new Date(+p[0], +p[1] - 1, +p[2]); g.setHours(0, 0, 0, 0);
+    return Math.round((g.getTime() - today0().getTime()) / 86400000);
+  }
+  function ddayLabel(diff) {
+    if (diff === 0) return '오늘';
+    if (diff > 0) return 'D-' + diff;
+    return Math.abs(diff) + '일 지남';
+  }
+
+  function each(sel, fn) {
+    var list = document.querySelectorAll(sel);
+    for (var i = 0; i < list.length; i++) fn(list[i], i);
+  }
+  function isOn(el) { return el.getAttribute('aria-checked') === 'true' || el.getAttribute('aria-pressed') === 'true'; }
+  function roomOfKey(key) { var p = String(key || '').split('.'); return p.length >= 3 ? p[2] : ''; }
+
+  function toggleKey(el) {
+    var on = !isOn(el);
+    if (el.hasAttribute('aria-checked')) el.setAttribute('aria-checked', on ? 'true' : 'false');
+    else el.setAttribute('aria-pressed', on ? 'true' : 'false');
+    var key = el.getAttribute('data-key');
+    if (key) lsSet(key, on ? '1' : '0');
+    updateProgress();
+  }
+
+  function updateProgress() {
+    var total = { content: 0, campaign: 0, bitcaso: 0, munto: 0, study: 0, first: 0 };
+    var done = { content: 0, campaign: 0, bitcaso: 0, munto: 0, study: 0, first: 0 };
+    each('[data-key]', function (el) {
+      var r = roomOfKey(el.getAttribute('data-key'));
+      if (!Object.prototype.hasOwnProperty.call(total, r)) return;
+      total[r]++;
+      if (isOn(el)) done[r]++;
+    });
+    var all = 0, allDone = 0;
+    for (var i = 0; i < ROOM_IDS.length; i++) {
+      var r = ROOM_IDS[i], t = total[r], d = done[r];
+      var pct = t ? Math.round(d / t * 100) : 0;
+      all += t; allDone += d;
+      each('[data-count]', function (el) { if (el.getAttribute('data-count') === r) el.textContent = d + '/' + t; });
+      each('[data-pct]', function (el) { if (el.getAttribute('data-pct') === r) el.textContent = pct + '%'; });
+      each('[data-fill]', function (el) { if (el.getAttribute('data-fill') === r) el.style.width = pct + '%'; });
+      each('[data-pcount]', function (el) { if (el.getAttribute('data-pcount') === r) el.textContent = String(d); });
+      each('[data-ptotal]', function (el) { if (el.getAttribute('data-ptotal') === r) el.textContent = String(t); });
+    }
+    var allPct = all ? Math.round(allDone / all * 100) : 0;
+    var td = document.getElementById('totalDone'), ta = document.getElementById('totalAll'), tp = document.getElementById('totalPct');
+    if (td) td.textContent = String(allDone);
+    if (ta) ta.textContent = String(all);
+    if (tp) tp.textContent = allPct + '%';
+  }
+
+  function setRoom(id, scroll) {
+    if (ROOM_IDS.indexOf(id) < 0) id = 'content';
+    ssSet('office.room', id);
+    each('[data-panel]', function (p) {
+      if (p.getAttribute('data-panel') === id) p.removeAttribute('hidden');
+      else p.setAttribute('hidden', '');
+    });
+    each('[data-room-btn]', function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-room-btn') === id ? 'true' : 'false');
+    });
+    if (scroll) {
+      var w = (typeof window !== 'undefined' && window.innerWidth) ? window.innerWidth : 0;
+      var panel = document.getElementById('panel-' + id);
+      if (panel && w < 900 && panel.scrollIntoView) {
+        try { panel.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+        catch (e) { try { panel.scrollIntoView(); } catch (e2) {} }
+      }
+    }
+  }
+
+  function init() {
+    /* 1) 지도 (인라인 SVG) */
+    var map = document.getElementById('officeMap');
+    if (map && typeof buildOfficeMap === 'function') {
+      var examDiff = daysFromToday(EXAM_ISO);
+      var examLabel = examDiff >= 0 ? (examDiff === 0 ? '오늘' : 'D-' + examDiff) : ('+' + Math.abs(examDiff));
+      map.innerHTML = buildOfficeMap({ examLabel: examLabel });
+    }
+    /* 2) 체크 상태 복원 + 클릭 연결 — 읽기만 하고 저장은 누를 때 */
+    each('[data-key]', function (el) {
+      if (lsGet(el.getAttribute('data-key')) === '1') {
+        if (el.hasAttribute('aria-checked')) el.setAttribute('aria-checked', 'true');
+        else el.setAttribute('aria-pressed', 'true');
+      }
+      el.addEventListener('click', function (ev) { if (ev && ev.preventDefault) ev.preventDefault(); toggleKey(el); });
+    });
+    /* 3) 메모 복원 + 입력 때 저장 */
+    each('[data-note-key]', function (el) {
+      var key = el.getAttribute('data-note-key');
+      var saved = lsGet(key);
+      if (saved !== null) el.value = saved;
+      el.addEventListener('input', function () { lsSet(key, el.value); });
+    });
+    /* 4) 방 버튼 (배지 · 바닥 · 탭) */
+    each('[data-room-btn]', function (b) {
+      b.addEventListener('click', function () { setRoom(b.getAttribute('data-room-btn'), true); });
+    });
+    /* 5) D-day 표시 (오늘 날짜 기준으로 계산) */
+    each('[data-due]', function (el) {
+      var diff = daysFromToday(el.getAttribute('data-due'));
+      el.textContent = ddayLabel(diff);
+      el.className = 'due ' + (diff < 0 ? 'over' : (diff === 0 ? 'today' : (diff <= 2 ? 'soon' : 'later')));
+    });
+    each('[data-exam-dday]', function (el) {
+      var diff = daysFromToday(el.getAttribute('data-exam-dday'));
+      el.textContent = diff >= 0 ? (diff === 0 ? '오늘' : 'D-' + diff) : ('+' + Math.abs(diff) + '일');
+    });
+    /* 6) Day 칸 '오늘' 표시 */
+    var todayIso = isoOf(new Date());
+    each('[data-day-date]', function (el) {
+      if (el.getAttribute('data-day-date') === todayIso) el.classList.add('now');
+    });
+    /* 7) 처음 방 */
+    setRoom(ssGet('office.room') || 'content', false);
+    updateProgress();
+  }
+
+  if (typeof document !== 'undefined' && document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+
+</script>
+</body>
+</html>
