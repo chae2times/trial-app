@@ -1,1 +1,907 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=https://lightcasso.github.io/bitcaso/"><link rel="canonical" href="https://lightcasso.github.io/bitcaso/"><script>location.replace("https://lightcasso.github.io/bitcaso/");</script><title>빛카소 이동 중</title></head><body><a href="https://lightcasso.github.io/bitcaso/">빛카소 페이지로 이동</a></body></html>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>빛카소 | 인생 구도 아틀리에 — 인생은, 구도가 반이다.</title>
+<meta name="description" content="인생 구도 아틀리에 · 빛카소. 편안한 분위기에서 마음 소리부터 듣고, 지금 내 인생의 구도를 「빛카소 1페이지 설계 노트」 한 장으로 그려 드리는 1:1 마음·진로 상담. 60분 39,000원 · 대면 / Zoom / 전화 (예약제)">
+<meta property="og:title" content="빛카소 | 인생 구도 아틀리에 — 인생은, 구도가 반이다.">
+<meta property="og:description" content="남의 답은 많은데 내 답은 없을 때. 마음 소리부터 듣고, 구도 한 장으로 함께 그립니다. 60분 39,000원 · 대면 / Zoom / 전화 (예약제)">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FBF8EE">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --ink:#171A24;
+  --ink-2:#2B2F3D;
+  --body:#4B5060;
+  --muted:#7A7E8B;
+  --paper:#FBF8EE;
+  --cream:#F7F0DD;
+  --white:#FFFFFF;
+  --blue:#2E5996;
+  --blue-deep:#22416E;
+  --blue-soft:#E7EEF8;
+  --blue-mist:#F1F5FB;
+  --butter:#F6D178;
+  --butter-bright:#FFD84D;
+  --butter-soft:#FDF3D5;
+  --coral:#F27249;
+  --line:rgba(23,26,36,.10);
+  --line-strong:rgba(23,26,36,.18);
+  --shadow-sm:0 12px 32px -22px rgba(23,26,36,.28);
+  --sans:'Pretendard Variable',Pretendard,'Noto Sans KR',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none !important}
+html{scroll-behavior:smooth;scroll-padding-top:92px;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.7;font-size:17px;letter-spacing:-.015em;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img,svg{display:block;max-width:100%}
+button{font-family:inherit}
+.wrap{width:min(1200px,100%);margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;padding:10px 16px;z-index:200;border-radius:0 0 12px 0}
+.skip:focus{left:0;top:0}
+
+/* ============ header ============ */
+.site-head{position:sticky;top:0;z-index:100;background:rgba(247,240,221,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .2s ease, background .2s ease}
+.site-head.scrolled{background:rgba(251,248,238,.9);border-bottom-color:var(--line)}
+.site-head .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;gap:16px}
+.logo{display:flex;align-items:center;gap:11px;flex:none}
+.logo svg{width:36px;height:36px;flex:none}
+.logo .word{display:flex;flex-direction:column;line-height:1.05}
+.logo .word b{font-size:22px;font-weight:800;letter-spacing:-.045em;color:var(--ink)}
+.logo .word small{font-size:9.5px;font-weight:700;letter-spacing:.2em;color:var(--muted);margin-top:3px}
+.nav{display:flex;align-items:center;gap:28px;font-size:15px;font-weight:600;color:var(--ink-2)}
+.nav a.lnk{padding:6px 0;position:relative;transition:color .18s ease}
+.nav a.lnk:hover{color:var(--blue)}
+.nav a.lnk::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:var(--butter-bright);transform:scaleX(0);transition:transform .2s ease;transform-origin:left}
+.nav a.lnk:hover::after{transform:scaleX(1)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;padding:16px 26px;font-weight:700;font-size:16px;line-height:1;letter-spacing:-.02em;transition:transform .18s ease, background .18s ease, box-shadow .18s ease, border-color .18s ease;cursor:pointer;border:1.5px solid transparent;white-space:nowrap}
+.btn .arr{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--butter-bright);color:var(--ink);font-weight:800;font-size:15px;transition:transform .18s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn:hover .arr{transform:translateX(3px)}
+.btn-primary{background:var(--ink);color:#fff;box-shadow:0 16px 30px -20px rgba(23,26,36,.55)}
+.btn-primary:hover{background:#000}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-blue:hover{background:var(--blue-deep)}
+.btn-ghost{background:#fff;color:var(--ink);border-color:var(--line-strong)}
+.btn-ghost:hover{border-color:var(--ink)}
+.btn-sm{padding:11px 16px;font-size:14.5px}
+.btn-sm .arr{width:22px;height:22px;font-size:13px}
+.btn-block{width:100%}
+
+.menu-btn{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line-strong);background:#fff;align-items:center;justify-content:center;flex-direction:column;gap:6px;cursor:pointer;flex:none}
+.menu-btn span{display:block;width:18px;height:2px;border-radius:2px;background:var(--ink);transition:transform .2s ease}
+.menu-btn[aria-expanded="true"] span:first-child{transform:translateY(4px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:last-child{transform:translateY(-4px) rotate(-45deg)}
+.menu-panel{position:fixed;top:82px;left:14px;right:14px;z-index:99;background:#fff;border-radius:24px;box-shadow:0 30px 60px -30px rgba(23,26,36,.4);border:1px solid var(--line);padding:12px;display:grid;gap:2px}
+.menu-panel a.ml{padding:14px 16px;border-radius:14px;font-weight:700;font-size:16px;color:var(--ink);display:flex;justify-content:space-between;align-items:center}
+.menu-panel a.ml:hover{background:var(--paper)}
+.menu-panel a.ml small{font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.menu-panel .btn{margin-top:8px}
+
+/* ============ hero (full-bleed, open, 3 elements only) ============ */
+.hero{position:relative;padding:64px 0 116px;
+  background:linear-gradient(180deg,var(--cream) 0,var(--cream) calc(100% - 116px),var(--paper) 100%);
+}
+.hero-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(42px,5.2vw,76px);font-weight:800;line-height:1.09;letter-spacing:-.05em;color:var(--ink);margin-bottom:26px}
+.hl{position:relative;display:inline-block;z-index:0;white-space:nowrap}
+.hl::after{content:"";position:absolute;left:-.04em;right:-.04em;bottom:.08em;height:.34em;background:var(--butter-bright);border-radius:.14em;z-index:-1;transform:rotate(-1.4deg)}
+.hero-sub{font-size:18px;line-height:1.72;color:var(--body);margin-bottom:34px}
+.hero-sub strong{color:var(--ink);font-weight:700}
+.hero-cta{display:flex;align-items:center;flex-wrap:wrap;gap:14px 24px}
+.hero-quiet{font-size:15px;font-weight:700;color:var(--ink-2);padding-bottom:3px;border-bottom:1.5px solid var(--line-strong);transition:color .18s ease, border-color .18s ease}
+.hero-quiet:hover{color:var(--blue);border-color:var(--blue)}
+.hero-art img{width:100%;height:auto}
+
+/* ============ sections ============ */
+.sec{padding:116px 0}
+.sec-head{max-width:780px;margin-bottom:56px}
+.sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+.sec-head h2{font-size:clamp(30px,3.9vw,52px);font-weight:800;line-height:1.15;letter-spacing:-.045em;color:var(--ink)}
+.sec-lead{margin-top:18px;font-size:18px;line-height:1.78;color:var(--body)}
+.kicker{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.14em;color:var(--blue);line-height:1.2;margin-bottom:16px}
+.band-white{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* reveal */
+[data-reveal]{opacity:0;transform:translateY(22px);transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1)}
+[data-reveal].in{opacity:1;transform:none}
+
+/* ============ 01 canvas types ============ */
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.tab{position:relative;text-align:left;background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px 22px 22px;cursor:pointer;display:flex;flex-direction:column;color:var(--ink);transition:transform .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease}
+.tab:hover{border-color:var(--blue);transform:translateY(-2px)}
+.tab .no{font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--muted);line-height:1.2;margin-bottom:10px}
+.tab b{font-size:20px;font-weight:800;letter-spacing:-.035em;line-height:1.3}
+.tab .d{margin-top:6px;font-size:13.5px;font-weight:500;color:var(--body);line-height:1.55}
+.tab[aria-selected="true"]{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 20px 40px -26px rgba(46,89,150,.7)}
+.tab[aria-selected="true"] .no{color:var(--butter-bright)}
+.tab[aria-selected="true"] .d{color:rgba(255,255,255,.84)}
+
+.type-panel{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:30px;padding:34px;min-height:420px}
+.type-panel[hidden]{display:none !important}
+.type-panel:not([hidden]) .panel-body{animation:panelIn .42s cubic-bezier(.2,.7,.2,1) both}
+.type-panel:not([hidden]) .canvas-art{animation:panelIn .42s cubic-bezier(.2,.7,.2,1) both}
+@keyframes panelIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.canvas-art{position:relative;border-radius:22px;overflow:hidden;background:var(--cream);align-self:stretch;display:flex;flex-direction:column}
+.canvas-art svg.scene-svg{width:100%;height:auto;display:block}
+.art-cap{margin-top:auto;padding:13px 16px 15px;font-size:12.5px;font-weight:600;color:#86785A;line-height:1.5;background:var(--cream)}
+.panel-body .lbl{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.05em;color:var(--blue);margin-bottom:8px;line-height:1.3}
+.panel-body .lbl::before{content:"";width:16px;height:2px;border-radius:2px;background:currentColor;flex:none}
+.symptom{font-size:clamp(23px,2.3vw,32px);font-weight:800;letter-spacing:-.04em;line-height:1.34;color:var(--ink);margin-bottom:22px}
+.scene{font-size:16.5px;line-height:1.82;color:var(--body);margin-bottom:24px}
+.firstline{background:var(--butter-soft);border-radius:20px;padding:18px 22px 20px}
+.firstline .lbl{color:#8A6A12}
+.firstline p{font-size:16px;font-weight:700;line-height:1.65;color:var(--ink);letter-spacing:-.025em}
+.fine-note{display:flex;gap:12px;align-items:flex-start;margin-top:20px;padding:20px 24px;border-radius:18px;background:var(--blue-mist);font-size:14px;line-height:1.72;color:var(--body)}
+.fine-note .mark{flex:none;width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800;margin-top:1px}
+.fine-note b{color:var(--blue-deep)}
+
+/* ============ 02 way ============ */
+.way-grid{display:grid;grid-template-columns:1fr 1.04fr;gap:64px;align-items:center}
+.way-list{display:grid}
+.way{display:flex;gap:20px;padding:26px 0;border-top:1px solid var(--line)}
+.way:last-child{border-bottom:1px solid var(--line)}
+.way .n{flex:none;width:28px;font-size:13px;font-weight:800;letter-spacing:.1em;color:var(--blue);padding-top:6px}
+.way h3{font-size:20px;font-weight:800;letter-spacing:-.03em;margin-bottom:6px;line-height:1.35}
+.way p{font-size:15.5px;line-height:1.75;color:var(--body)}
+
+.note-mock{background:#fff;border-radius:26px;padding:28px 26px 18px;box-shadow:var(--shadow-sm);border:1px solid var(--line)}
+.note-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.note-top .t{display:flex;align-items:center;gap:9px;font-size:18px;font-weight:800;letter-spacing:-.03em;line-height:1.3}
+.note-top .t i{width:11px;height:11px;border-radius:50%;background:var(--butter-bright);flex:none}
+.note-top .ex{font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap;line-height:1.2}
+.note-meta{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--muted);font-weight:600;padding-bottom:12px;border-bottom:1.5px solid var(--ink);margin-bottom:2px}
+.note-row{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.note-row .rn{font-size:11.5px;font-weight:800;color:var(--coral);letter-spacing:.05em;padding-top:3px}
+.note-row h4{font-size:12.5px;font-weight:800;color:var(--blue);letter-spacing:.01em;margin-bottom:2px;line-height:1.4}
+.note-row p{font-size:14.5px;font-weight:600;color:var(--ink-2);line-height:1.55;letter-spacing:-.02em}
+.note-row p.q{font-weight:800;color:var(--ink)}
+.note-foot{display:flex;justify-content:space-between;gap:12px;padding-top:13px;font-size:11.5px;color:var(--muted);line-height:1.5}
+.note-foot span:last-child{white-space:nowrap}
+
+/* ============ 03 flow ============ */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:36px}
+.step{background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px 26px}
+.step .sn{display:block;font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--blue);margin-bottom:14px;line-height:1.2}
+.step h3{font-size:21px;font-weight:800;letter-spacing:-.035em;margin-bottom:10px}
+.step p{font-size:15px;line-height:1.75;color:var(--body)}
+.step p b{color:var(--ink);font-weight:700}
+.doing{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:36px}
+.do{background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px 26px}
+.do h4{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:800;letter-spacing:-.03em;margin-bottom:14px}
+.do h4 .ic{width:28px;height:28px;border-radius:10px;display:grid;place-items:center;font-size:14px;font-weight:800;flex:none}
+.do.yes h4 .ic{background:var(--blue);color:#fff}
+.do.no h4 .ic{background:#E9E6DB;color:var(--body)}
+.do ul{list-style:none;display:grid;gap:9px}
+.do li{position:relative;padding-left:16px;font-size:15px;line-height:1.65;color:var(--ink-2)}
+.do li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.do.no li::before{background:#B9B5A8}
+.do .fine{margin-top:14px;font-size:13px;color:var(--muted);line-height:1.65}
+
+.price{background:var(--ink);color:#fff;border-radius:30px;padding:48px 48px;display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+.price .lab{font-size:13px;font-weight:800;letter-spacing:.05em;color:var(--butter-bright)}
+.price .amt{font-size:clamp(46px,5vw,72px);font-weight:800;letter-spacing:-.055em;line-height:1;margin:10px 0 14px}
+.price .amt small{font-size:20px;font-weight:700;margin-left:4px;color:rgba(255,255,255,.82)}
+.price p{font-size:14.5px;line-height:1.78;color:rgba(255,255,255,.74)}
+.price .actions{display:grid;gap:10px}
+.price .btn-primary{background:var(--butter-bright);color:var(--ink);box-shadow:none}
+.price .btn-primary:hover{background:#fff}
+.price .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.32)}
+.price .btn-ghost:hover{border-color:#fff}
+.alt{margin-top:22px;text-align:center;font-size:14px;color:var(--body);line-height:1.95}
+.alt a{font-weight:700;color:var(--ink);border-bottom:1.5px solid var(--butter-bright);padding-bottom:1px}
+.alt a:hover{color:var(--blue)}
+
+/* ============ 04 about ============ */
+.about-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:64px;align-items:start}
+.about-grid h2{font-size:clamp(28px,3.4vw,44px);font-weight:800;letter-spacing:-.045em;line-height:1.16;margin-bottom:24px;color:var(--ink)}
+.story p{font-size:16.5px;line-height:1.86;color:var(--ink-2);margin-bottom:15px}
+.story p.lead-p{font-size:21px;font-weight:800;letter-spacing:-.035em;line-height:1.55;color:var(--ink);margin-bottom:18px}
+.story strong{color:var(--ink);font-weight:700}
+.pull{margin-top:26px;padding-left:20px;border-left:4px solid var(--butter-bright);font-size:21px;font-weight:800;line-height:1.55;letter-spacing:-.035em;color:var(--ink)}
+.profile{background:#fff;border-radius:26px;padding:30px 28px 26px;border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+.profile-top{display:flex;align-items:center;gap:16px;padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.avatar{width:70px;height:70px;border-radius:50%;background:var(--blue);color:var(--butter-bright);display:grid;place-items:center;font-size:26px;font-weight:800;flex:none;letter-spacing:-.04em}
+.profile-top h3{font-size:22px;font-weight:800;letter-spacing:-.04em;line-height:1.3}
+.profile-top p{font-size:13.5px;color:var(--body);font-weight:600;margin-top:3px}
+.pc-row{display:grid;grid-template-columns:56px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.pc-row span{font-size:12.5px;font-weight:800;color:var(--blue);padding-top:2px;letter-spacing:.02em}
+.pc-row p{font-size:14.5px;line-height:1.65;color:var(--ink-2);font-weight:500}
+.pc-fine{margin-top:14px;font-size:12.5px;line-height:1.65;color:var(--muted)}
+
+/* ============ 05 reviews ============ */
+.reviews{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}
+.review{background:#fff;border:1px solid var(--line);border-radius:26px;padding:32px 30px 26px;display:flex;flex-direction:column}
+.review .stars{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:800;color:#E8A020;letter-spacing:2px;margin-bottom:16px;line-height:1}
+.review .stars small{font-size:12px;font-weight:800;letter-spacing:0;color:var(--muted);margin-left:2px}
+.review blockquote{font-size:18px;font-weight:700;line-height:1.75;letter-spacing:-.025em;color:var(--ink);margin-bottom:20px;flex:1}
+.review blockquote.big{font-size:24px;line-height:1.55;letter-spacing:-.04em;font-weight:800}
+.review .who{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+.review .who b{color:var(--blue-deep);font-weight:700}
+.rev-note{margin-top:14px;text-align:center;font-size:13px;color:var(--muted);line-height:1.7}
+
+/* ============ 06 faq ============ */
+.faq{max-width:880px;margin:0 auto;display:grid;gap:10px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:border-color .2s ease, box-shadow .2s ease}
+.faq details[open]{border-color:rgba(46,89,150,.45);box-shadow:var(--shadow-sm)}
+.faq summary{list-style:none;cursor:pointer;padding:21px 62px 21px 24px;font-size:16.5px;font-weight:700;letter-spacing:-.025em;color:var(--ink);position:relative;line-height:1.5}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:18px;top:50%;width:30px;height:30px;margin-top:-15px;border-radius:50%;background:var(--blue-soft);color:var(--blue);font-size:20px;font-weight:700;line-height:28px;text-align:center;transition:transform .2s ease, background .2s ease, color .2s ease}
+.faq details[open] summary::after{transform:rotate(45deg);background:var(--butter-bright);color:var(--ink)}
+.faq .a{padding:0 24px 22px;font-size:15px;line-height:1.86;color:var(--body)}
+.faq .a b{color:var(--ink);font-weight:700}
+.faq .a .sub{margin-top:10px;padding:13px 15px;border-radius:14px;background:var(--paper);font-size:14px;line-height:1.7;color:var(--body)}
+.faq .a a{color:var(--blue-deep);font-weight:700;border-bottom:1.5px solid var(--butter-bright)}
+
+/* ============ closing + footer ============ */
+.closing{background:var(--blue);color:#fff;padding:104px 0;text-align:center}
+.closing .wrap{max-width:760px}
+.closing .kicker{color:rgba(255,255,255,.72);margin-bottom:16px}
+.closing h2{font-size:clamp(28px,3.4vw,46px);font-weight:800;line-height:1.24;letter-spacing:-.045em;margin-bottom:16px}
+.closing p{font-size:16px;line-height:1.8;color:rgba(255,255,255,.86);margin-bottom:32px}
+.closing .btns{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:14px 28px}
+.closing .btn-primary{background:var(--butter-bright);color:var(--ink);box-shadow:none}
+.closing .btn-primary:hover{background:#fff}
+.closing .quiet{color:#fff;font-size:15px;font-weight:700;padding-bottom:3px;border-bottom:1.5px solid rgba(255,255,255,.45);transition:border-color .18s ease}
+.closing .quiet:hover{border-color:#fff}
+.site-foot{padding:40px 0 56px;color:var(--body);font-size:13.5px}
+.site-foot .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-start}
+.site-foot .flogo{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:800;letter-spacing:-.04em;color:var(--ink);margin-bottom:6px}
+.site-foot .flogo i{width:24px;height:24px;border-radius:8px;background:var(--blue);position:relative;display:block;flex:none}
+.site-foot .flogo i::after{content:"";position:absolute;width:11px;height:11px;border-radius:50%;background:var(--butter-bright);right:4px;top:4px}
+.site-foot p{line-height:1.75;max-width:520px}
+.site-foot .flinks{display:flex;gap:18px;flex-wrap:wrap;font-weight:600}
+.site-foot .flinks a:hover{color:var(--blue)}
+.site-foot .copy{width:100%;border-top:1px solid var(--line);padding-top:18px;margin-top:6px;font-size:12.5px;color:var(--muted);line-height:1.7}
+
+.mobile-cta{display:none}
+
+/* ============ responsive ============ */
+@media (max-width:1080px){
+  .hero-grid{gap:36px}
+  .type-panel{gap:30px;padding:28px}
+  .way-grid{gap:40px}
+  .about-grid{gap:40px}
+}
+@media (max-width:980px){
+  .nav{display:none}
+  .menu-btn{display:flex}
+  .hero-grid{grid-template-columns:1fr;gap:34px}
+  .hero-art{max-width:560px}
+  .tabs{grid-template-columns:1fr 1fr}
+  .type-panel{grid-template-columns:1fr;gap:28px}
+  .way-grid{grid-template-columns:1fr;gap:36px}
+  .steps{grid-template-columns:1fr}
+  .price{grid-template-columns:1fr;gap:26px;padding:36px 32px}
+  .about-grid{grid-template-columns:1fr;gap:32px}
+  .reviews{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  html{scroll-padding-top:78px}
+  body{font-size:16px;padding-bottom:74px}
+  .site-head .wrap{height:64px}
+  .logo svg{width:32px;height:32px}
+  .logo .word b{font-size:20px}
+  .menu-panel{top:70px}
+  .hero{padding:30px 0 84px;background:linear-gradient(180deg,var(--cream) 0,var(--cream) calc(100% - 84px),var(--paper) 100%)}
+  .hero h1{font-size:clamp(38px,10.4vw,48px);margin-bottom:18px}
+  .hero-sub{font-size:16px;margin-bottom:26px}
+  .hero-cta{gap:14px 20px}
+  .hero-art{max-width:100%}
+  .sec{padding:76px 0}
+  .sec-head{margin-bottom:34px}
+  .sec-head h2{font-size:clamp(27px,7.8vw,36px)}
+  .sec-lead{font-size:16px;margin-top:14px}
+  .kicker{font-size:12px;margin-bottom:12px}
+  .tabs{gap:10px;margin-bottom:12px}
+  .tab{padding:16px 16px 15px;border-radius:18px}
+  .tab .no{font-size:11px;margin-bottom:8px}
+  .tab b{font-size:16px}
+  .tab .d{font-size:11.5px;line-height:1.5}
+  .type-panel{padding:16px 16px 22px;border-radius:24px;min-height:0;gap:20px}
+  .canvas-art{border-radius:18px}
+  .art-cap{font-size:12px;padding:11px 14px 13px}
+  .panel-body{padding:0 4px}
+  .symptom{font-size:22px;margin-bottom:16px}
+  .scene{font-size:15.5px;margin-bottom:18px}
+  .firstline{padding:15px 16px 17px;border-radius:18px}
+  .firstline p{font-size:15px}
+  .fine-note{padding:15px 16px;font-size:13px;border-radius:16px;margin-top:16px}
+  .way{padding:22px 0;gap:14px}
+  .way .n{width:24px;font-size:12px;padding-top:5px}
+  .way h3{font-size:17.5px}
+  .way p{font-size:14.5px}
+  .note-mock{padding:20px 16px 14px;border-radius:22px}
+  .note-top .t{font-size:16px}
+  .note-row p{font-size:13.5px}
+  .note-row h4{font-size:12px}
+  .note-foot{flex-direction:column;gap:4px;font-size:11px}
+  .step{padding:22px 20px;border-radius:22px}
+  .do{padding:22px 20px;border-radius:22px}
+  .doing{grid-template-columns:1fr}
+  .price{padding:28px 22px;border-radius:24px}
+  .price .amt{font-size:52px}
+  .price .actions .btn{width:100%}
+  .alt{font-size:13px;padding:0 4px}
+  .about-grid h2{font-size:clamp(27px,7.8vw,36px)}
+  .story p{font-size:15.5px}
+  .story p.lead-p{font-size:18px}
+  .pull{font-size:18px}
+  .profile{padding:22px 18px 20px;border-radius:24px}
+  .avatar{width:58px;height:58px;font-size:22px}
+  .profile-top h3{font-size:19px}
+  .pc-row{grid-template-columns:46px 1fr;gap:10px}
+  .pc-row p{font-size:13.5px}
+  .review{padding:24px 20px 20px;border-radius:24px}
+  .review blockquote{font-size:16px}
+  .review blockquote.big{font-size:21px}
+  .faq summary{padding:17px 52px 17px 18px;font-size:15px}
+  .faq summary::after{right:14px;width:26px;height:26px;margin-top:-13px;font-size:18px;line-height:24px}
+  .faq .a{padding:0 18px 18px;font-size:14.5px}
+  .closing{padding:64px 0}
+  .closing .btns{flex-direction:column;gap:20px}
+  .site-foot{padding:26px 0 30px}
+  .mobile-cta{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:120;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);align-items:center;justify-content:space-between;gap:10px}
+  .mobile-cta .txt{font-size:11.5px;color:var(--body);line-height:1.35;font-weight:600}
+  .mobile-cta .txt b{display:block;font-size:15px;font-weight:800;color:var(--ink);letter-spacing:-.03em}
+  .mobile-cta .btn{padding:12px 16px;font-size:14px;flex:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  [data-reveal]{opacity:1;transform:none}
+}
+</style>
+<noscript><style>[data-reveal]{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-head" id="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="빛카소 홈">
+      <svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="12" fill="#2E5996"/><circle cx="24.5" cy="11.5" r="5" fill="#FFD84D"/><path d="M9.5 27.5v-6a8.5 8.5 0 0 1 17 0v6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M9.5 27.5h17" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <span class="word"><b>빛카소</b><small>LIGHTCASSO ATELIER</small></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a class="lnk" href="#canvas">4가지 구도</a>
+      <a class="lnk" href="#way">빛카소의 방식</a>
+      <a class="lnk" href="#flow">진행 방식</a>
+      <a class="lnk" href="#about">상담사</a>
+      <a class="lnk" href="#reviews">후기</a>
+      <a class="lnk" href="#faq">FAQ</a>
+      <a class="btn btn-primary btn-sm" href="https://www.groble.im/products/JAJRkR" target="_blank" rel="noopener">상담 예약 <span class="arr" aria-hidden="true">→</span></a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menuPanel"><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="menu-panel" id="menuPanel" hidden>
+  <a class="ml" href="#canvas">4가지 구도 <small>01</small></a>
+  <a class="ml" href="#way">빛카소의 방식 <small>02</small></a>
+  <a class="ml" href="#flow">진행 방식 <small>03</small></a>
+  <a class="ml" href="#about">상담사 <small>04</small></a>
+  <a class="ml" href="#reviews">후기 <small>05</small></a>
+  <a class="ml" href="#faq">FAQ <small>06</small></a>
+  <a class="btn btn-primary btn-block" href="https://www.groble.im/products/JAJRkR" target="_blank" rel="noopener">그로블에서 상담 예약 <span class="arr" aria-hidden="true">→</span></a>
+</div>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <h1 id="hero-title">인생은,<br><span class="hl">구도</span>가 반이다.</h1>
+        <p class="hero-sub"><strong>마음 소리부터 듣고</strong>, 인생의 <strong>구도를 한 장에</strong> 그려 드려요.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#canvas">내 구도 먼저 보기 <span class="arr" aria-hidden="true">↓</span></a>
+          <a class="hero-quiet" href="https://www.groble.im/products/JAJRkR" target="_blank" rel="noopener">상담 예약 →</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src="assets/hero-atelier.png" alt="빛카소 인생 구도 아틀리에 — 이젤 위의 빈 캔버스, 팔레트, 해처럼 노란 원과 파란 아치가 놓인 종이 오리기 콜라주" width="1344" height="756">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 01 MY CANVAS (INTERACTIVE) ============ -->
+<section class="sec" id="canvas">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <span class="kicker">01 · 내 캔버스</span>
+      <h2>지금 내 캔버스는<br><span class="hl">어떤 구도</span>일까?</h2>
+      <p class="sec-lead">마음이 막히는 방식은 생각보다 비슷해요. 아래 네 가지 중 요즘 내 모습에 제일 가까운 구도를 눌러 보세요. 지금 화면에 보이는 게 뭔지, 어디부터 풀면 되는지 바로 알려 드려요.</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="막히는 4가지 구도 유형" data-reveal>
+      <button class="tab" type="button" role="tab" id="tab-0" aria-controls="panel-0" aria-selected="true" tabindex="0">
+        <span class="no">01</span>
+        <b>여백 없음형</b>
+        <span class="d">할 일과 기대가 꽉 찬 구도</span>
+      </button>
+      <button class="tab" type="button" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="false" tabindex="-1">
+        <span class="no">02</span>
+        <b>초점 흔들림형</b>
+        <span class="d">남의 말에 중심이 흔들린 구도</span>
+      </button>
+      <button class="tab" type="button" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1">
+        <span class="no">03</span>
+        <b>남의 색 칠함형</b>
+        <span class="d">남의 색으로 덧칠한 구도</span>
+      </button>
+      <button class="tab" type="button" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1">
+        <span class="no">04</span>
+        <b>밑그림 멈춤형</b>
+        <span class="d">첫 선을 못 긋고 멈춘 구도</span>
+      </button>
+    </div>
+
+    <!-- panel 0 -->
+    <div class="type-panel" role="tabpanel" id="panel-0" aria-labelledby="tab-0">
+      <div class="canvas-art">
+        <svg class="scene-svg" viewBox="0 0 400 300" role="img" aria-label="메모와 할 일이 캔버스를 꽉 채우고, 구석에 밀려난 노란 점 하나">
+          <rect width="400" height="300" fill="#F7F0DD"/>
+          <g>
+            <rect x="14" y="16" width="126" height="86" rx="10" fill="#2E5996" transform="rotate(-3 77 59)"/>
+            <rect x="142" y="8" width="128" height="76" rx="10" fill="#F6D178" transform="rotate(2 206 46)"/>
+            <rect x="264" y="16" width="128" height="96" rx="10" fill="#E7EEF8" stroke="#2E5996" stroke-width="2" transform="rotate(-2 328 64)"/>
+            <rect x="6" y="106" width="112" height="84" rx="10" fill="#F27249" transform="rotate(3 62 148)"/>
+            <rect x="112" y="96" width="136" height="98" rx="10" fill="#FFFFFF" stroke="#171A24" stroke-opacity=".16" stroke-width="2" transform="rotate(-1 180 145)"/>
+            <rect x="246" y="116" width="144" height="74" rx="10" fill="#F6D178" transform="rotate(2 318 153)"/>
+            <rect x="14" y="192" width="152" height="94" rx="10" fill="#2E5996" transform="rotate(-2 90 239)"/>
+            <rect x="164" y="188" width="110" height="100" rx="10" fill="#FDF3D5" stroke="#F6D178" stroke-width="2" transform="rotate(2 219 238)"/>
+            <rect x="270" y="194" width="124" height="92" rx="10" fill="#E7EEF8" stroke="#2E5996" stroke-width="2" transform="rotate(-2 332 240)"/>
+          </g>
+          <circle cx="383" cy="282" r="12" fill="#FFD84D"/>
+          <circle cx="383" cy="282" r="19" fill="none" stroke="#F27249" stroke-width="2" stroke-dasharray="3 4"/>
+        </svg>
+        <div class="art-cap">할 일·메모로 꽉 찬 캔버스, 구석에 밀려난 노란 점 하나</div>
+      </div>
+      <div class="panel-body">
+        <span class="lbl">증상 한 줄</span>
+        <p class="symptom">“안 해도 될 것까지, 캔버스를 꽉 채우고 있어요.”</p>
+        <span class="lbl">지금 화면에서 보이는 장면</span>
+        <p class="scene">할 일도, 기대도, 남의 부탁도 하나씩 더해졌어요. 그림이 나쁜 게 아니라 — 숨 쉴 여백이 없어서 내가 그리고 싶은 게 들어갈 자리가 없어요. 바쁜데 왜 아무것도 내 것 같지 않은지, 그게 답이에요.</p>
+        <div class="firstline">
+          <span class="lbl">빛카소 1페이지 설계 노트에서 잡는 첫 한 줄</span>
+          <p>이번 주 캔버스에서 가장자리부터, 덜어낼 한 가지를 고르는 것.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- panel 1 -->
+    <div class="type-panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1" hidden>
+      <div class="canvas-art">
+        <svg class="scene-svg" viewBox="0 0 400 300" role="img" aria-label="주변의 목소리들이 번져 초점이 흐려진 캔버스, 한쪽 구석에 또렷한 노란 점">
+          <rect width="400" height="300" fill="#F7F0DD"/>
+          <g filter="url(#blur-focus)">
+            <circle cx="152" cy="118" r="62" fill="#2E5996" opacity=".82"/>
+            <circle cx="256" cy="94" r="46" fill="#F6D178"/>
+            <circle cx="290" cy="198" r="52" fill="#F27249" opacity=".82"/>
+            <circle cx="118" cy="214" r="44" fill="#B9D0EC"/>
+            <rect x="168" y="138" width="132" height="72" rx="24" fill="#FFFFFF" stroke="#171A24" stroke-opacity=".28" stroke-width="3"/>
+          </g>
+          <circle cx="200" cy="150" r="46" fill="none" stroke="#171A24" stroke-opacity=".32" stroke-width="2" stroke-dasharray="5 7"/>
+          <circle cx="200" cy="150" r="3.5" fill="#171A24" opacity=".5"/>
+          <circle cx="86" cy="250" r="10" fill="#FFD84D"/>
+          <circle cx="86" cy="250" r="18" fill="none" stroke="#171A24" stroke-width="2" stroke-dasharray="3 4" opacity=".6"/>
+          <defs><filter id="blur-focus" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="8"/></filter></defs>
+        </svg>
+        <div class="art-cap">주변의 색이 번진 화면, 구석에 겨우 또렷한 노란 점 하나</div>
+      </div>
+      <div class="panel-body">
+        <span class="lbl">증상 한 줄</span>
+        <p class="symptom">“모두의 시선이 내 초점이 되어 버렸어요.”</p>
+        <span class="lbl">지금 화면에서 보이는 장면</span>
+        <p class="scene">조언이 하나씩 얹힐수록 내 중심은 흐려지고, 남의 목소리만 선명해져요. “그건 별로야” 한마디에 하루 종일 마음이 흔들리고, 정작 내가 뭘 좋아했는지도 가물가물해요.</p>
+        <div class="firstline">
+          <span class="lbl">빛카소 1페이지 설계 노트에서 잡는 첫 한 줄</span>
+          <p>남의 조언을 “나를 지키는 말”과 “그냥 두려움”으로 갈라 보는 것.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- panel 2 -->
+    <div class="type-panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden>
+      <div class="canvas-art">
+        <svg class="scene-svg" viewBox="0 0 400 300" role="img" aria-label="남들이 좋다는 색으로 덧칠된 캔버스, 아래쪽에 원래의 노란색과 주황색이 조금 보임">
+          <rect width="400" height="300" fill="#F7F0DD"/>
+          <rect x="16" y="186" width="150" height="96" rx="18" fill="#FFD84D"/>
+          <circle cx="206" cy="246" r="34" fill="#F27249"/>
+          <path d="M-10 20 C 90 -10 152 40 222 18 C 302 -8 352 26 410 6 L410 120 C 340 134 280 102 210 114 C 130 128 60 102 -10 128 Z" fill="#3B4A63"/>
+          <path d="M-10 122 C 70 98 140 140 220 124 C 300 108 350 140 410 120 L410 216 C 330 234 270 198 200 208 C 120 220 50 198 -10 220 Z" fill="#8FA08A"/>
+          <path d="M-10 214 C 60 198 130 230 210 218 C 290 206 350 234 410 216 L410 312 L-10 312 Z" fill="#D8CDB5"/>
+          <path d="M14 268 C 48 240 102 240 140 252 C 122 276 88 292 34 292 Z" fill="#FFD84D"/>
+          <circle cx="190" cy="262" r="16" fill="#F27249"/>
+          <path d="M40 64 C 120 48 200 70 300 52" stroke="#FFFFFF" stroke-opacity=".22" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <path d="M30 170 C 110 156 220 176 360 160" stroke="#FFFFFF" stroke-opacity=".16" stroke-width="6" fill="none" stroke-linecap="round"/>
+        </svg>
+        <div class="art-cap">남의 색으로 두껍게 덧칠된 캔버스, 아래에 원래 색이 조금 보임</div>
+      </div>
+      <div class="panel-body">
+        <span class="lbl">증상 한 줄</span>
+        <p class="symptom">“남들이 좋다는 색만 칠하다, 내 팔레트가 비었어요.”</p>
+        <span class="lbl">지금 화면에서 보이는 장면</span>
+        <p class="scene">부모님이 원하는 색, 사회가 좋다는 색을 하나씩 덧칠했어요. 꽤 그럴듯하게 칠해졌는데 — 왜 이 그림이 내 것 같지 않을까요? 잘 칠한 것과 내 색인 것은 다른 이야기예요.</p>
+        <div class="firstline">
+          <span class="lbl">빛카소 1페이지 설계 노트에서 잡는 첫 한 줄</span>
+          <p>내 색이 기억 안 나도 괜찮아요. “이건 내 색이 아니야”를 한 번 말해 보는 것.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- panel 3 -->
+    <div class="type-panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" hidden>
+      <div class="canvas-art">
+        <svg class="scene-svg" viewBox="0 0 400 300" role="img" aria-label="점선 밑그림만 있는 하얀 캔버스 위, 겨우 그은 짧은 첫 연필선">
+          <rect width="400" height="300" fill="#F7F0DD"/>
+          <g fill="none" stroke="#171A24" stroke-opacity=".18" stroke-width="2" stroke-dasharray="5 8">
+            <circle cx="200" cy="138" r="74"/>
+            <path d="M40 232 H360"/>
+            <path d="M200 20 V58"/>
+          </g>
+          <path d="M128 196 C 156 178 186 182 214 190" fill="none" stroke="#171A24" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="128" cy="196" r="6" fill="#FFD84D"/>
+          <path d="M216 191 l22 10" stroke="#171A24" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 6" opacity=".5"/>
+          <circle cx="332" cy="66" r="26" fill="#F6D178" opacity=".92"/>
+        </svg>
+        <div class="art-cap">점선 밑그림만 있는 하얀 캔버스, 겨우 그은 첫 연필선 하나</div>
+      </div>
+      <div class="panel-body">
+        <span class="lbl">증상 한 줄</span>
+        <p class="symptom">“마음은 이미 아는데, 첫 선을 못 긋고 있어요.”</p>
+        <span class="lbl">지금 화면에서 보이는 장면</span>
+        <p class="scene">머릿속 계획은 완벽한데 캔버스는 아직 하얘요. “좀 더 준비되면, 조금만 더 완벽해지면.” 그 사이 올해도 거의 다 지나갔고요. 시작이 겁나는 게 아니라, 첫 선이 너무 큰 거예요.</p>
+        <div class="firstline">
+          <span class="lbl">빛카소 1페이지 설계 노트에서 잡는 첫 한 줄</span>
+          <p>완벽한 밑그림 대신, 2주 안에 그어 볼 수 있는 첫 선 한 개를 정하는 것.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="fine-note" data-reveal>
+      <span class="mark" aria-hidden="true">i</span>
+      <div><b>이 네 가지는 진단이 아니에요.</b> 검사 결과나 상담사가 붙이는 이름표가 아니라, 지금 내가 어디에서 막혀 있는지 이해하기 위한 <b>빛카소만의 안내 언어</b>예요. 한 사람에게 여러 구도가 겹쳐 있을 수도, 어디에도 딱 맞지 않을 수도 있어요.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 THE WAY ============ -->
+<section class="sec band-white" id="way">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <span class="kicker">02 · 빛카소의 방식</span>
+      <h2>정답을 던지는 곳이 아니라,<br><span class="hl">마음을 듣는</span> 곳.</h2>
+      <p class="sec-lead">컨설팅처럼 딱딱하게 정답을 내려 드리지 않아요. 편안한 분위기에서 마음 소리까지 듣고, 끝나면 「빛카소 1페이지 설계 노트」 한 장으로 정리해 드립니다.</p>
+    </div>
+
+    <div class="way-grid">
+      <div class="way-list" data-reveal>
+        <div class="way">
+          <span class="n">01</span>
+          <div><h3>편안한 분위기 먼저</h3><p>평가하거나 다그치지 않아요. 정리되지 않은 말 그대로 들고 오셔도 괜찮아요. 편하게 앉아 이야기하시면, 정리하는 일은 제가 함께할게요.</p></div>
+        </div>
+        <div class="way">
+          <span class="n">02</span>
+          <div><h3>마음 소리까지 듣기</h3><p>머리로 하는 대답 말고, 마음 한쪽에서 계속 말하던 진짜 소리를 찾아요. 그 소리가 들리면, 다음에 어디로 그어야 할 선이 보이기 시작해요.</p></div>
+        </div>
+        <div class="way">
+          <span class="n">03</span>
+          <div><h3>한 장으로 정리</h3><p>대화가 끝나면 지금의 구도와 다음 한 걸음을 A4 한 장에 담아 이메일로 보내 드려요. 화려한 계획표가 아니라, 다시 꺼내 볼 수 있는 내 지도 한 장이에요.</p></div>
+        </div>
+      </div>
+
+      <div class="note-mock" data-reveal aria-label="빛카소 1페이지 설계 노트 예시 미리보기">
+        <div class="note-top">
+          <span class="t"><i></i>빛카소 1페이지 설계 노트</span>
+          <span class="ex">예시 미리보기</span>
+        </div>
+        <div class="note-meta"><span>상담 후 3일 이내 · A4 1쪽 · 이메일</span><span>No. 001</span></div>
+        <div class="note-row"><span class="rn">01</span><div><h4>지금 나의 구도</h4><p>남의 기준표를 들고, 내 자리를 찾고 있던 중</p></div></div>
+        <div class="note-row"><span class="rn">02</span><div><h4>마음 소리 한 문장</h4><p class="q">“이제는 더 혼나고 싶지 않았어요.”</p></div></div>
+        <div class="note-row"><span class="rn">03</span><div><h4>강점과 중요한 가치</h4><p>잘하는 일보다, 오래 지킬 수 있는 일</p></div></div>
+        <div class="note-row"><span class="rn">04</span><div><h4>나를 지키는 경계와 선택 기준</h4><p>부탁이 어려울 땐, 하루를 두고 답해도 괜찮다</p></div></div>
+        <div class="note-row"><span class="rn">05</span><div><h4>2주 동안의 작은 한 걸음</h4><p>이번 주에 작은 문 하나만 두드려 보기</p></div></div>
+        <div class="note-foot"><span>예시 구조로 담은 미리보기 · 실제 노트에는 상담에서 나눈 이야기가 담겨요</span><span>1 / 1</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 HOW IT WORKS ============ -->
+<section class="sec" id="flow">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <span class="kicker">03 · 진행 방식</span>
+      <h2>첫 60분,<br>이렇게 그립니다.</h2>
+      <p class="sec-lead">한 번에 하나의 고민을 깊이 봐요. 편하게 이야기하시면, 정리하는 일은 제가 함께할게요.</p>
+    </div>
+
+    <div class="steps" data-reveal>
+      <div class="step">
+        <span class="sn">STEP 01</span>
+        <h3>예약하기</h3>
+        <p>그로블에서 <b>예약금 10,000원</b>을 결제해 주세요. 결제가 확인되면 <b>24시간 안에 이메일</b>로 연락드려, 대면·Zoom·전화 중 편한 방식과 시간을 맞춥니다.</p>
+      </div>
+      <div class="step">
+        <span class="sn">STEP 02</span>
+        <h3>60분 대화</h3>
+        <p>대면·Zoom 화상·전화로 <b>60분</b> 동안 이야기해요. 정답을 불러 주는 대신, 편안한 분위기에서 <b>마음 소리부터</b> 듣고 지금 막힌 한 가지를 함께 풉니다.</p>
+      </div>
+      <div class="step">
+        <span class="sn">STEP 03</span>
+        <h3>설계 노트 받기</h3>
+        <p>상담 후 <b>3일 이내</b>에 <b>「빛카소 1페이지 설계 노트」</b>를 이메일로 보내 드려요. A4 한 장에 오늘의 구도와 다음 한 걸음을 담아 드립니다.</p>
+      </div>
+    </div>
+
+    <div class="doing" data-reveal>
+      <div class="do yes">
+        <h4><span class="ic" aria-hidden="true">✓</span>하는 것</h4>
+        <ul>
+          <li>지금 가장 힘든 마음·관계·진로 고민 한 가지를 정리합니다</li>
+          <li>관계·일·학업에서 반복되는 반응과 환경을 알아차립니다</li>
+          <li>지나온 경험 속에서 실제로 써 온 강점과 중요한 직업가치를 찾습니다</li>
+          <li>나를 지키는 관계의 경계와 진로 선택 기준을 함께 만듭니다</li>
+          <li>앞으로 2주 동안 시도할 현실적인 행동을 정합니다</li>
+          <li>상담 후 1페이지 ‘마음·진로 설계 노트’를 보내 드립니다</li>
+        </ul>
+      </div>
+      <div class="do no">
+        <h4><span class="ic" aria-hidden="true">×</span>하지 않는 것</h4>
+        <ul>
+          <li>정신질환·트라우마의 의료적 진단이나 치료</li>
+          <li>심리검사·심리평가 또는 직업적성검사</li>
+          <li>과거 사건의 세부적인 재경험·트라우마 처리</li>
+          <li>직업 소개·취업 알선 또는 취업 결과 보장</li>
+          <li>법률·의료적 판단 및 소견서 발급</li>
+        </ul>
+        <p class="fine">비의료 1:1 대화·진로 설계 상담입니다. 무엇을 하지 않는지 분명히 말하는 것이 신뢰의 시작이라고 생각해요.</p>
+      </div>
+    </div>
+
+    <div class="price" id="reserve" data-reveal>
+      <div>
+        <span class="lab">1회 60분 · 만 19세 이상</span>
+        <div class="amt">39,000<small>원</small></div>
+        <p>예약금 10,000원을 먼저 결제하시면 일정을 조율하고, 일정이 확정되면 잔금 29,000원을 안내해 드려요. 전액을 한 번에 결제하셔도 됩니다.<br>대면 · Zoom 화상 · 전화 (예약제) · 메시지 상담은 하지 않아요.</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary btn-block" href="https://www.groble.im/products/JAJRkR" target="_blank" rel="noopener">그로블에서 예약하기 <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost btn-block" href="https://www.threads.com/@lightcasso" target="_blank" rel="noopener">@lightcasso에 DM 보내기</a>
+      </div>
+    </div>
+    <p class="alt">다른 곳으로도 예약할 수 있어요 — <a href="https://soomgo.com/profile/users/19541482" target="_blank" rel="noopener">숨고 프로필</a> · 크몽 ‘빛카소’ · 문의 메일 <a href="mailto:lightcasso@gmail.com">lightcasso@gmail.com</a><br>먼저 글로 읽어 보고 싶다면 — 무료 에세이 <a href="https://www.groble.im/products/R5aPzG" target="_blank" rel="noopener">『상처 이후, 마음과 진로를 다시 그리는 법』 (36쪽 · 0원)</a></p>
+  </div>
+</section>
+
+<!-- ============ 04 ABOUT ============ -->
+<section class="sec" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div data-reveal>
+        <span class="kicker">04 · 아틀리에의 주인</span>
+        <h2>아틀리에의 주인,<br>박채이입니다.</h2>
+        <div class="story">
+          <p class="lead-p">스무 살부터 서른이 넘도록, 저는 꽤 오래 제자리에서 방황했습니다.</p>
+          <p>뭐든 시작은 해 보는데 얼마 못 가 <strong>‘이게 아닌 것 같다’</strong>며 멈추기를 반복했어요. 남들은 잘만 고르고 사는 것 같은데, 나만 아무것도 결정하지 못하는 사람처럼 느껴졌습니다.</p>
+          <p>그래서 상담을 공부했습니다. 상담심리학 석사까지 마치고 사회복지 현장 네 곳을 거쳤어요. 노인복지관, 아동양육시설, 여성장애인성폭력상담소, 그리고 법원과 연계된 청소년들을 1년 동안 만났습니다.</p>
+          <p>아이들을 만나며 알게 된 게 있어요. 멈춰 서는 사람은 게을러서가 아니라는 것. 마음 한쪽에서 계속 말하고 있는데, <strong>그 말을 들어 줄 자리가 없었던 것</strong>뿐이라는 걸요.</p>
+          <p>상담을 시작한 뒤 스스로도 놀랐어요. 정답을 척척 알려 주는 ‘컨설팅’처럼 다그칠 때는 아무것도 들리지 않았는데, 편안한 분위기에서 마음 소리까지 천천히 듣고 나니 사람들이 스스로 자기 길을 말하기 시작하더라고요.</p>
+          <blockquote class="pull">“잘못 살아서가 아니라,<br>구도를 한 번도 그려 본 적이 없어서 막힌 거였어요.”</blockquote>
+        </div>
+      </div>
+
+      <aside class="profile" data-reveal aria-label="상담사 소개">
+        <div class="profile-top">
+          <span class="avatar" aria-hidden="true">빛</span>
+          <div>
+            <h3>박채이 · 빛카소</h3>
+            <p>인생 구도 설계자 · 1:1 마음·진로 상담</p>
+          </div>
+        </div>
+        <div class="pc-row"><span>학력</span><p>동신대학교 상담대학원 상담심리학 석사 · 목포가톨릭대학교 사회복지학사</p></div>
+        <div class="pc-row"><span>자격</span><p>사회복지사 2급 · 직업상담사 2급</p></div>
+        <div class="pc-row"><span>현장</span><p>노인복지관(2021) · 아동양육시설 경애원(2022) · 목포여성장애인성폭력상담소(2022~2023) · 다미안상담센터 인턴(2025~2026, 법원 연계 청소년 상담 1년)</p></div>
+        <div class="pc-row"><span>원칙</span><p>비의료 1:1 대화·진로 설계 상담 · 진단·치료·심리검사는 하지 않아요</p></div>
+        <p class="pc-fine">상담심리사·전문상담사·임상심리사·청소년상담사·정신건강전문요원 자격은 보유하고 있지 않아요. 그 자격이 필요한 심리치료·심리평가·직업소개 서비스는 제공하지 않습니다.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 REVIEWS ============ -->
+<section class="sec" id="reviews">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <span class="kicker">05 · 먼저 그려 본 분들의 말</span>
+      <h2>먼저 캔버스를<br>채워 본 분들의 말.</h2>
+      <p class="sec-lead">광고 문구 대신, 실제로 상담을 받으신 분들이 남긴 말을 그대로 옮겼어요.</p>
+    </div>
+
+    <div class="reviews" data-reveal>
+      <div class="review">
+        <div class="stars" aria-label="별점 5점">★★★★★ <small>그로블 ★5.0</small></div>
+        <blockquote>기본적으로 얘기를 잘 들어주시고 작은 요청사항이나 피드백도 바로바로 반영해서 변경해주셨습니다. 편안한 분위기에 상담을 진행해주셨고 다음 회기 진행계획까지 친절하게 알려주셔서 매우 좋았습니다. 다음에도 이어서 상담을 받아보고 싶습니다.</blockquote>
+        <div class="who"><span><b>그로블 ★5.0 후기</b> · 2026.12.13</span><span>‘마음과 진로를 다시 설계하는 1:1 상담’ · 익명</span></div>
+      </div>
+      <div class="review">
+        <div class="stars" aria-hidden="true">✦ <small>대면 상담 후</small></div>
+        <blockquote class="big">“오늘 상담 많은 도움이 됐습니다. 감사합니다 🙏🧡”</blockquote>
+        <div class="who"><span><b>꿈식맨(이석훈) 님</b> · 2026.12.27</span><span>공개 모임에 남긴 감사 인사</span></div>
+      </div>
+    </div>
+    <p class="rev-note" data-reveal>후기는 실제 내담자분이 남긴 말을 그대로 옮겼고, 그로블 후기는 이름을 가려 익명으로 표시했어요. 느끼는 변화는 사람마다 다를 수 있습니다.</p>
+  </div>
+</section>
+
+<!-- ============ 06 FAQ ============ -->
+<section class="sec band-white" id="faq">
+  <div class="wrap">
+    <div class="sec-head center" data-reveal>
+      <span class="kicker">06 · 자주 묻는 질문</span>
+      <h2>궁금한 것을 먼저<br>정리해 두었어요.</h2>
+    </div>
+
+    <div class="faq" data-reveal>
+      <details open>
+        <summary>어떤 상담인가요? 심리상담인가요, 진로 컨설팅인가요?</summary>
+        <div class="a">둘 사이에 있는 상담이라고 생각해 주세요. 컨설팅처럼 정답을 딱딱하게 내려 드리는 대신, <b>심리상담처럼 편안한 분위기에서 마음 소리까지 듣고</b>, 현실의 구도를 1페이지 설계 노트 한 장으로 함께 정리합니다.
+          <div class="sub">의료적 진단·치료, 심리검사, 트라우마 치료, 취업 알선은 하지 않는 <b>비의료 1:1 대화·진로 설계 상담</b>입니다.</div>
+        </div>
+      </details>
+      <details>
+        <summary>상담사의 자격과 경력이 어떻게 되나요?</summary>
+        <div class="a"><b>학력</b> — 동신대학교 상담대학원 상담심리학 석사, 목포가톨릭대학교 사회복지학사<br><b>자격</b> — 사회복지사 2급, 직업상담사 2급<br><b>현장</b> — 노인복지관(2021), 아동양육시설 경애원(2022), 목포여성장애인성폭력상담소(2022~2023), 다미안상담센터 인턴(2025~2026, 법원 연계 청소년 상담 1년)
+          <div class="sub">상담심리사·전문상담사·임상심리사·청소년상담사·정신건강전문요원 자격은 보유하고 있지 않습니다. 그 자격이 필요한 심리치료·심리평가·직업소개 서비스는 제공하지 않습니다.</div>
+        </div>
+      </details>
+      <details>
+        <summary>어떻게 진행되고, 어디서 하나요?</summary>
+        <div class="a"><b>대면 · Zoom 화상 · 전화</b> 중 편한 방식으로, 예약제로 진행합니다. 60분 동안 한 번에 하나의 고민을 다룹니다. 대면 상담은 예약 후 일정과 장소를 함께 조율해요. 메시지 상담은 하지 않습니다. 만 19세 이상 성인 대상입니다.</div>
+      </details>
+      <details>
+        <summary>예약은 어떻게 하나요?</summary>
+        <div class="a">그로블 <b>‘마음과 진로를 다시 설계하는 1:1 상담’</b>에서 예약금 10,000원을 결제해 주세요. 결제가 확인되면 24시간 안에 이메일로 연락드려 시간을 맞춥니다. 일정이 확정되면 잔금 29,000원(총 39,000원)을 안내해 드립니다.
+          <div class="sub">숨고 프로필이나 크몽 ‘빛카소’, 스레드 <b>@lightcasso</b> DM, 메일(lightcasso@gmail.com)로도 문의하실 수 있어요. 이메일과 DM은 상담을 진행하는 공간이 아니니, 개인적인 상담 내용이나 위기 정보는 보내지 말아 주세요.</div>
+        </div>
+      </details>
+      <details>
+        <summary>1페이지 설계 노트는 언제, 어떻게 받나요?</summary>
+        <div class="a">상담 후 <b>3일 이내</b>에 예약 때 안내해 드린 이메일로 보내 드립니다. 지금 나의 구도, 마음 소리 한 문장, 강점과 가치, 나를 지키는 경계와 선택 기준, 2주 동안의 작은 한 걸음을 A4 한 장에 담아 드려요.</div>
+      </details>
+      <details>
+        <summary>상담 내용은 비밀이 보장되나요?</summary>
+        <div class="a">나눈 이야기는 <b>비밀보장을 원칙</b>으로 합니다. 상담에서 다룬 내용은 상담 밖으로 나가지 않습니다. 신청 단계에서는 이메일과 필수 확인·동의만 받고, 힘들었던 경험의 세부 내용이나 진단명을 적는 칸은 두지 않습니다. 그 이야기는 상담 시간에, 말하고 싶은 만큼만 꺼내 주세요.</div>
+      </details>
+      <details>
+        <summary>일정 변경과 환불은 어떻게 되나요?</summary>
+        <div class="a">일정 변경은 <b>상담 24시간 전까지</b> 알려 주시면 다시 잡아 드립니다. 상담 시작 전에 취소하시면 전액 환불합니다. 상담이 시작된 뒤이거나 예약 시간에 불참하신 경우에는 환불되지 않습니다. 운영자 사정이나 접속 문제로 진행하지 못하면 일정 변경 또는 전액 환불 중에서 선택하실 수 있습니다.
+          <div class="sub">자세한 결제·환불 기준은 예약 페이지(그로블)의 안내를 따릅니다.</div>
+        </div>
+      </details>
+      <details>
+        <summary>지금 너무 힘든데, 급하게 이야기할 곳이 필요해요.</summary>
+        <div class="a">이 상담과 메시지는 긴급 위기상담 창구가 아닙니다. 지금 자신이나 타인을 해칠 위험이 있거나 안전이 위협받는다면 신청을 기다리지 말고 <b>112</b> 또는 <b>119</b>에 연락해 주세요. 정신건강 위기 상담은 <b>109</b>, 가까운 정신건강의학과나 지역 정신건강복지센터의 도움을 이용하실 수 있습니다.</div>
+      </details>
+      <details>
+        <summary>무료로 먼저 볼 수 있는 글이 있나요?</summary>
+        <div class="a">36쪽 무료 에세이 <b>『상처 이후, 마음과 진로를 다시 그리는 법』</b>을 그로블에서 0원으로 받아 보실 수 있습니다. 상담사가 되기까지의 이야기와 상담 안내가 담겨 있어요.<br><a href="https://www.groble.im/products/R5aPzG" target="_blank" rel="noopener">그로블에서 무료로 받기 →</a></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CLOSING ============ -->
+<section class="closing">
+  <div class="wrap">
+    <span class="kicker">마음 소리부터 듣는 60분</span>
+    <h2>답을 대신 정해 주는 곳이 아니라,<br>내 마음 소리부터 듣는 시간.</h2>
+    <p>정리되지 않은 말 그대로 들고 오셔도 괜찮아요.<br>60분 39,000원 · 예약금 10,000원 · 대면 / Zoom / 전화 (예약제)</p>
+    <div class="btns">
+      <a class="btn btn-primary" href="https://www.groble.im/products/JAJRkR" target="_blank" rel="noopener">상담 예약하기 <span class="arr" aria-hidden="true">→</span></a>
+      <a class="quiet" href="https://www.threads.com/@lightcasso" target="_blank" rel="noopener">@lightcasso 스레드 가기</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <div class="flogo"><i aria-hidden="true"></i>빛카소 · 박채이</div>
+      <p>인생 구도 설계자. 마음과 진로를 다시 그리는 1:1 마음·진로 구도 설계 상담을 합니다.</p>
+    </div>
+    <div class="flinks">
+      <a href="https://www.groble.im/products/JAJRkR" target="_blank" rel="noopener">그로블 예약</a>
+      <a href="https://www.groble.im/products/R5aPzG" target="_blank" rel="noopener">무료 에세이</a>
+      <a href="https://www.threads.com/@lightcasso" target="_blank" rel="noopener">스레드 @lightcasso</a>
+      <a href="mailto:lightcasso@gmail.com">lightcasso@gmail.com</a>
+    </div>
+    <p class="copy">© 2026 박채이 (빛카소). 이 페이지는 비의료 1:1 대화·진로 설계 상담을 안내하며, 의료적 진단·치료나 심리검사를 제공하지 않습니다.</p>
+  </div>
+</footer>
+
+<div class="mobile-cta" aria-label="빠른 예약">
+  <span class="txt"><b>60분 · 39,000원</b>예약금 10,000원 · 대면/Zoom/전화</span>
+  <a class="btn btn-blue" href="https://www.groble.im/products/JAJRkR" target="_blank" rel="noopener">예약하기</a>
+</div>
+
+<script>
+(function () {
+  // header border on scroll
+  var head = document.querySelector('.site-head');
+  function onScroll() { head.classList.toggle('scrolled', window.scrollY > 8); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // reveal on scroll
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.06, rootMargin: '0px 0px -30px 0px' });
+    document.querySelectorAll('[data-reveal]').forEach(function (el) { io.observe(el); });
+  } else {
+    document.querySelectorAll('[data-reveal]').forEach(function (el) { el.classList.add('in'); });
+  }
+
+  // 4 type tabs
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.type-panel'));
+  function selectTab(i, focus) {
+    tabs.forEach(function (t, k) {
+      var on = k === i;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+    });
+    panels.forEach(function (p, k) { p.hidden = k !== i; });
+    if (focus) tabs[i].focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { selectTab(i); });
+    t.addEventListener('keydown', function (e) {
+      var n = null;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') n = (i + 1) % tabs.length;
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') n = (i - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') n = 0;
+      else if (e.key === 'End') n = tabs.length - 1;
+      if (n !== null) { e.preventDefault(); selectTab(n, true); }
+    });
+  });
+  var initIdx = 0;
+  tabs.forEach(function (t, k) { if (t.getAttribute('aria-selected') === 'true') initIdx = k; });
+  selectTab(initIdx);
+
+  // mobile menu
+  var menuBtn = document.getElementById('menuBtn');
+  var menuPanel = document.getElementById('menuPanel');
+  function setMenu(open) {
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuBtn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+    menuPanel.hidden = !open;
+    document.body.classList.toggle('menu-open', open);
+  }
+  menuBtn.addEventListener('click', function () { setMenu(menuPanel.hidden); });
+  menuPanel.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () { setMenu(false); });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !menuPanel.hidden) setMenu(false);
+  });
+})();
+</script>
+</body>
+</html>
